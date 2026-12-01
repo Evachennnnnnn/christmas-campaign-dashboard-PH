@@ -190,40 +190,40 @@ body::before { background:radial-gradient(circle at 18% 12%,rgba(180,35,53,.08),
     <div class="note">Demo source: placeholder creator ranking / 演示数据：达人曝光示例榜 · Connect new Feishu sheet later</div>
   </div>
 
-  <!-- 6. Google SOV Charts -->
-  <div class="section section-google">
-    <h2><span class="badge badge-google">Google</span>品牌 & 产品 SOV 趋势 / Brand & Product SOV Trend</h2>
-    <div class="two-col" style="margin-top:12px;">
-      <div>
-        <div class="chart"><canvas id="googleBrandChart"></canvas></div>
-        <div class="note" id="googleBrandNote"></div>
-      </div>
-      <div>
-        <div class="chart"><canvas id="googleProductChart"></canvas></div>
-        <div class="note" id="googleProductNote"></div>
-      </div>
+  
+  <!-- 6. GEO (Google AI Overview) Visibility -->
+  <div class="section" style="border-left:4px solid #176b45;">
+    <h2><span class="badge" style="background:#dff4e7;color:#176b45;">🌐</span>GEO 可见度 / Google AI Overview Visibility</h2>
+    <div class="note" id="geoWindow" style="margin-bottom:14px;"></div>
+    
+    <div id="geoStats" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:18px;"></div>
+    
+    <div style="margin-bottom:16px;">
+      <h3 style="margin:0 0 12px;font-size:15px;color:#0f172a;">📈 可见度趋势 / Visibility Trend</h3>
+      <div class="chart"><canvas id="geoVisibilityChart"></canvas></div>
+      <div class="note" id="geoVisibilityNote"></div>
     </div>
-    <!-- Competitor Comparison / 竞品对比 -->
-    <div class="competitor-compare" style="margin-top:18px;">
-      <h3 style="margin:0 0 12px;font-size:15px;color:#0f172a;">📊 产品 SOV 竞品对比 / Product SOV vs Competitors</h3>
-      <div class="chart"><canvas id="productSovCompareChart"></canvas></div>
-      <div class="note" id="competitorCompareNote" style="margin-bottom:10px;"></div>
-      <div style="background:linear-gradient(135deg,#fff5f3,#edf8f0 55%,#fff8e6);border-radius:16px;padding:24px;text-align:center;border:1px solid #e8c879;">
-        <div style="display:inline-block;padding:10px 24px;background:linear-gradient(135deg,#9f1d32,#176b45);color:#fff;border-radius:8px;font-size:12px;font-weight:700;box-shadow:0 4px 14px rgba(23,107,69,.24);">🎁 圣诞竞品趋势区域 · 待接入活动数据 / Christmas trends placeholder</div>
-        <div style="font-size:10px;color:#7c6f53;margin-top:10px;">演示占位：关联圣诞活动关键词后再展示，不代表实时数据 / Demo placeholder — not live data</div>
-      </div>
-      <div class="note" id="competitorCompareInsight"></div>
+    
+    <div style="margin-bottom:16px;">
+      <h3 style="margin:0 0 12px;font-size:15px;color:#0f172a;">🏆 行业排名 / Industry Ranking</h3>
+      <div id="geoRanking" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;"></div>
     </div>
+    
+    <div style="margin-bottom:16px;">
+      <h3 style="margin:0 0 12px;font-size:15px;color:#0f172a;">📝 内容进展 / Content Progress</h3>
+      <table class="table">
+        <thead>
+          <tr><th>渠道 / Channel</th><th>累计完成 / Total</th><th>已发布 / Published</th><th>被引用 / Cited</th></tr>
+        </thead>
+        <tbody id="geoProgressTbody"></tbody>
+      </table>
+    </div>
+    
+    <div id="geoInsights" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:18px;"></div>
+    <div class="note" style="margin-top:14px;">Data source: AnswerX GEO Weekly Report / 数据源：AnswerX GEO 周报</div>
   </div>
 
-  <!-- 7. TikTok SOV Chart -->
-  <div class="section section-tiktok">
-    <h2><span class="badge badge-tiktok">TikTok</span>Video View & Search SOV 趋势 / Trend</h2>
-    <div class="chart"><canvas id="ttSovChart"></canvas></div>
-    <div class="note" id="ttSovNote"></div>
-  </div>
-
-  <!-- 8. Consideration Trend -->
+<!-- 7. Consideration Trend -->
   <div class="section">
     <h2><span class="badge badge-green">Consideration</span>趋势 / Trend</h2>
     <div class="chart"><canvas id="considerationChart"></canvas></div>
@@ -1813,6 +1813,99 @@ const D = {
       }
     ]
   }
+,
+  geo: {
+    "window": "Data window / 时间窗: Week 7 (2026-11-25) · Source: AnswerX GEO Weekly Report",
+    "stats": [
+      {
+        "label": "AI 可见度 / Visibility",
+        "value": "42%",
+        "color": "#176b45",
+        "bg": "rgba(23,131,79,.12)",
+        "border": "rgba(23,131,79,.25)"
+      },
+      {
+        "label": "行业排名 / Industry Rank",
+        "value": "#4",
+        "color": "#176b45",
+        "bg": "rgba(23,131,79,.12)",
+        "border": "rgba(23,131,79,.25)"
+      },
+      {
+        "label": "官网引用率 / Citation Rate",
+        "value": "3.6%",
+        "color": "#176b45",
+        "bg": "rgba(23,131,79,.12)",
+        "border": "rgba(23,131,79,.25)"
+      },
+      {
+        "label": "官网引用排名 / Citation Rank",
+        "value": "#5",
+        "color": "#176b45",
+        "bg": "rgba(23,131,79,.12)",
+        "border": "rgba(23,131,79,.25)"
+      }
+    ],
+    "visibilityTrend": {
+      "labels": ["Week 1", "Week 2", "Week 3", "Week 4", "Week 5", "Week 6", "Week 7"],
+      "data": [15, 18, 22, 25, 25, 27.6, 42]
+    },
+    "visibilityNote": "可见度从 Week 1 的 15% 增长到 Week 7 的 42%，行业排名升至第4 / Visibility grew from 15% (Week 1) to 42% (Week 7), industry rank #4",
+    "ranking": [
+      {"rank": "#1", "brand": "Google", "visibility": "~65%"},
+      {"rank": "#2", "brand": "Apple", "visibility": "~58%"},
+      {"rank": "#3", "brand": "Samsung", "visibility": "~50%"},
+      {"rank": "#4", "brand": "TECNO", "visibility": "42%", "highlight": true},
+      {"rank": "#5", "brand": "Xiaomi", "visibility": "~38%"},
+      {"rank": "#6", "brand": "Vivo", "visibility": "~35%"}
+    ],
+    "progress": [
+      {"channel": "官网 Blog / Official Blog", "total": "53", "published": "39", "cited": "22"},
+      {"channel": "UGC 文章+帖子 / UGC Posts", "total": "140", "published": "140", "cited": "—"},
+      {"channel": "YouTube 优化 / Optimization", "total": "7", "published": "7", "cited": "—"},
+      {"channel": "PR 优化 / PR Optimization", "total": "4", "published": "4", "cited": "—"}
+    ],
+    "insights": [
+      {
+        "title": "✅ 本周亮点 / Highlights",
+        "titleColor": "#047857",
+        "bg": "rgba(16,185,129,.08)",
+        "border": "rgba(16,185,129,.2)",
+        "items": [
+          "可见度达到 42%，WoW +6%，行业排名升至第4",
+          "超越 Xiaomi 和 Vivo，首次进入行业前4",
+          "官网引用率 3.6%，排名第5（上周第10）",
+          "tecno-mobile.com 成为行业官网引用排名第1",
+          "Holiday & Christmas 相关内容获得良好引用"
+        ]
+      },
+      {
+        "title": "📈 增长驱动 / Growth Drivers",
+        "titleColor": "#176b45",
+        "bg": "rgba(23,131,79,.08)",
+        "border": "rgba(23,131,79,.2)",
+        "items": [
+          "Google 将 Gemini 4 Hydrogen 设为 AI Overviews 默认模型",
+          "新模型更倾向引用时效性内容，利好近期发布的文章",
+          "官网 Blog 引用数量创新高（22篇被引用）",
+          "圣诞季内容策略见效"
+        ]
+      },
+      {
+        "title": "💡 关键洞察 / Key Insights",
+        "titleColor": "#6d28d9",
+        "bg": "rgba(124,58,237,.08)",
+        "border": "rgba(124,58,237,.2)",
+        "items": [
+          "头部 20% prompts 表现极佳（可见度 80%+）",
+          "中部 50% prompts 可见度基本为 0，是未来优化重点",
+          "核心短语竞争激烈，长尾关键词仍有提升空间",
+          "建议继续围绕 Holiday Season 和送礼主题优化内容"
+        ]
+      }
+    ]
+  }
+
 };
 // ============================================================
 // RENDER FUNCTION / 渲染函数
@@ -1870,15 +1963,10 @@ function render() {
   }).join('');
 
   // --- Google SOV notes ---
-  document.getElementById('googleBrandNote').textContent = D.googleSov.brandNote;
-  document.getElementById('googleProductNote').textContent = D.googleSov.productNote;
 
   // --- Competitor comparison ---
-  document.getElementById('competitorCompareNote').textContent = D.competitorCompare.note;
-  document.getElementById('competitorCompareInsight').textContent = D.competitorCompare.insight;
 
   // --- TikTok SOV note ---
-  document.getElementById('ttSovNote').textContent = D.ttSov.note;
 
   // --- Consideration note ---
   document.getElementById('considerationNote').textContent = D.consideration.note;
@@ -1957,27 +2045,55 @@ function render() {
     ins.items.map(i => '<li>' + i + '</li>').join('') + '</ul></div>'
   ).join('');
 
+  // --- GEO ---
+  document.getElementById('geoWindow').textContent = D.geo.window;
+
+  document.getElementById('geoStats').innerHTML = D.geo.stats.map(s =>
+    '<div style="background:linear-gradient(135deg,' + s.bg + ',' + s.bg.replace('.12', '.05') + ');border:1px solid ' + s.border + ';border-radius:12px;padding:14px;text-align:center;">' +
+    '<div style="font-size:11px;color:' + s.color + ';font-weight:700;margin-bottom:4px;">' + s.label + '</div>' +
+    '<div style="font-size:24px;font-weight:900;color:' + s.color + ';">' + s.value + '</div></div>'
+  ).join('');
+
+  document.getElementById('geoRanking').innerHTML = D.geo.ranking.map(r => {
+    const highlight = r.highlight ? 'background:linear-gradient(135deg,rgba(23,131,79,.15),rgba(23,131,79,.08));border:2px solid rgba(23,131,79,.4);' : 'background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(248,250,252,.95));border:1px solid rgba(148,163,184,.2);';
+    return '<div style="' + highlight + 'border-radius:12px;padding:14px;text-align:center;">' +
+      '<div style="font-size:11px;color:#475569;font-weight:700;margin-bottom:4px;">' + r.rank + '</div>' +
+      '<div style="font-size:16px;font-weight:900;color:#0f172a;margin-bottom:4px;">' + r.brand + '</div>' +
+      '<div style="font-size:14px;font-weight:700;color:' + (r.highlight ? '#176b45' : '#64748b') + ';">' + r.visibility + '</div></div>';
+  }).join('');
+
+  document.getElementById('geoProgressTbody').innerHTML = D.geo.progress.map(r =>
+    '<tr><td>' + r.channel + '</td><td>' + r.total + '</td><td>' + r.published + '</td><td>' + r.cited + '</td></tr>'
+  ).join('');
+
+  document.getElementById('geoVisibilityNote').textContent = D.geo.visibilityNote;
+
+  document.getElementById('geoInsights').innerHTML = D.geo.insights.map(ins =>
+    '<div style="background:linear-gradient(135deg,' + ins.bg + ',' + ins.bg.replace('.08', '.03') + ');border:1px solid ' + ins.border + ';border-radius:14px;padding:16px;">' +
+    '<div style="font-size:13px;font-weight:800;color:' + ins.titleColor + ';margin-bottom:8px;">' + ins.title + '</div>' +
+    '<ul style="margin:0;padding-left:18px;font-size:12px;color:#334155;line-height:1.8;">' +
+    ins.items.map(i => '<li>' + i + '</li>').join('') + '</ul></div>'
+  ).join('');
+
+
+
   // ============================================================
   // CHARTS
   // ============================================================
 
-  // Google Brand SOV
-  new Chart(document.getElementById('googleBrandChart'),{type:'line',data:{labels:D.googleSov.labels,datasets:[{label:'Brand SOV / 品牌 SOV',data:D.googleSov.brand,borderColor:'#2563eb',backgroundColor:'rgba(37,99,235,.1)',fill:true,tension:.3,pointRadius:5,pointBackgroundColor:'#2563eb'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#475569'}}},scales:{x:{ticks:{color:'#64748b'},grid:{color:'#eef2f7'}},y:{ticks:{color:'#64748b',callback:v=>v+'%'},grid:{color:'#eef2f7'},beginAtZero:true,title:{display:true,text:'Brand SOV %'}}}}});
+  
 
-  // Google Product SOV
-  new Chart(document.getElementById('googleProductChart'),{type:'line',data:{labels:D.googleSov.labels,datasets:[{label:'Product SOV / 产品 SOV',data:D.googleSov.product,borderColor:'#059669',backgroundColor:'rgba(5,150,105,.1)',fill:true,tension:.3,pointRadius:5,pointBackgroundColor:'#059669'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#475569'}}},scales:{x:{ticks:{color:'#64748b'},grid:{color:'#eef2f7'}},y:{ticks:{color:'#64748b',callback:v=>v+'%'},grid:{color:'#eef2f7'},beginAtZero:true,title:{display:true,text:'Product SOV %'}}}}});
+  
 
-  // Product SOV Competitor Comparison
-  new Chart(document.getElementById('productSovCompareChart'),{type:'line',data:{labels:D.competitorCompare.chartLabels,datasets:D.competitorCompare.datasets.map(ds => ({
-    label: ds.label, data: ds.data, borderColor: ds.borderColor, backgroundColor: ds.bg,
-    fill: ds.fill, tension: .3, pointRadius: ds.pointRadius, pointBackgroundColor: ds.borderColor,
-    borderWidth: ds.width || undefined, borderDash: ds.dash || undefined
-  }))},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#475569',font:{size:11}}}},scales:{x:{ticks:{color:'#64748b'},grid:{color:'#eef2f7'}},y:{ticks:{color:'#64748b',callback:v=>v+'%'},grid:{color:'#eef2f7'},beginAtZero:true,title:{display:true,text:'Product SOV %'}}}}});
+  
 
-  // TikTok SOV
-  new Chart(document.getElementById('ttSovChart'),{type:'line',data:{labels:D.ttSov.labels,datasets:[{label:'TT VV SOV',data:D.ttSov.vvData,borderColor:'#7c3aed',backgroundColor:'rgba(124,58,237,.1)',fill:true,tension:.3,pointRadius:5,pointBackgroundColor:'#7c3aed',yAxisID:'y',spanGaps:true},{label:'TT Search SOV',data:D.ttSov.searchData,borderColor:'#ea580c',backgroundColor:'rgba(234,88,12,.1)',fill:true,tension:.3,pointRadius:5,pointBackgroundColor:'#ea580c',yAxisID:'y1'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#475569'}}},scales:{x:{ticks:{color:'#64748b'},grid:{color:'#eef2f7'}},y:{type:'linear',position:'left',ticks:{color:'#7c3aed',callback:v=>v+'%'},grid:{color:'#eef2f7'},beginAtZero:true,title:{display:true,text:'VV SOV %',color:'#7c3aed'}},y1:{type:'linear',position:'right',ticks:{color:'#ea580c',callback:v=>v+'%'},grid:{drawOnChartArea:false},beginAtZero:true,title:{display:true,text:'Search SOV %',color:'#ea580c'}}}}});
+  
 
-  // Consideration Trend
+  
+  // GEO Visibility Trend
+  new Chart(document.getElementById('geoVisibilityChart'),{type:'line',data:{labels:D.geo.visibilityTrend.labels,datasets:[{label:'AI Visibility / AI 可见度',data:D.geo.visibilityTrend.data,borderColor:'#176b45',backgroundColor:'rgba(23,131,79,.1)',fill:true,tension:.3,pointRadius:5,pointBackgroundColor:'#176b45'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#475569'}}},scales:{x:{ticks:{color:'#64748b'},grid:{color:'#eef2f7'}},y:{ticks:{color:'#64748b',callback:v=>v+'%'},grid:{color:'#eef2f7'},beginAtZero:true,title:{display:true,text:'Visibility % / 可见度 %'}}}}});
+
+// Consideration Trend
   new Chart(document.getElementById('considerationChart'),{type:'line',data:{labels:D.consideration.labels,datasets:[{label:'Brand / 本品牌',data:D.consideration.brandData,borderColor:'#059669',backgroundColor:'rgba(5,150,105,.12)',fill:true,tension:.35,pointRadius:3,pointBackgroundColor:'#059669'},{label:'Top 5 行业均值 / Top 5 Industry Avg',data:D.consideration.industryData,borderColor:'#94a3b8',backgroundColor:'rgba(148,163,184,.08)',fill:false,tension:.35,pointRadius:2,borderDash:[6,4]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#475569'}}},scales:{x:{ticks:{color:'#64748b',maxRotation:45},grid:{color:'#eef2f7'}},y:{ticks:{color:'#64748b',callback:v=>Math.round(v/10000)+'万 / 10K'},grid:{color:'#eef2f7'},beginAtZero:false,title:{display:true,text:'Consideration',color:'#059669'}}}}});
 
   // Spend Chart
