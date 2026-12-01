@@ -161,8 +161,7 @@ body::before { background:radial-gradient(circle at 18% 12%,rgba(180,35,53,.08),
     <div class="hero-stats" id="heroStats"></div>
   </div>
 
-  <!-- 2. KPI小卡 / KPI Cards -->
-  <div class="grid kpis" id="kpiGrid"></div>
+  
 
   <!-- 3. 一页总览 / Overview -->
   <div class="section">
@@ -220,7 +219,10 @@ body::before { background:radial-gradient(circle at 18% 12%,rgba(180,35,53,.08),
     </div>
     
     <div id="geoInsights" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:18px;"></div>
-    <div class="note" style="margin-top:14px;">Data source: AnswerX GEO Weekly Report / 数据源：AnswerX GEO 周报</div>
+        <div style="margin-top:18px;text-align:center;">
+      <a href="https://geo-saas-web-414105678919.us-central1.run.app/insights/visibility" target="_blank" style="display:inline-block;padding:12px 28px;background:linear-gradient(135deg,#176b45,#17834f);color:#fff;border-radius:10px;font-size:13px;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(23,131,79,.3);">🌐 打开 AnswerX GEO 看板 / Open AnswerX GEO Dashboard →</a>
+    </div>
+<div class="note" style="margin-top:14px;">Data source: AnswerX GEO Weekly Report / 数据源：AnswerX GEO 周报</div>
   </div>
 
 <!-- 7. Consideration Trend -->
@@ -314,22 +316,26 @@ const D = {
   alertBanner: '🎄 圣诞活动演示数据（全部为假数据，仅展示看板结构；接入飞书数据表后再替换）。 / Christmas campaign DEMO ONLY — all metrics are fictional placeholders.',
   hero: {
     "desc": "圣诞活动示例：Product SOV 18.6%、Consideration 3.2M、全网曝光 680M、互动 38M。全部为演示假数据，等待接入圣诞活动飞书表。 / Christmas campaign sample metrics — fictional demo data.",
-    "stats": [
+        "stats": [
       {
-        "label": "Google 产品 SOV / Product SOV",
-        "value": "18.6%"
-      },
-      {
-        "label": "圣诞兴趣总量 / Total",
-        "value": "3.2M"
-      },
-      {
-        "label": "圣诞活动总曝光 / Total Impressions",
+        "label": "全网总曝光 / Total Impressions",
         "value": "680M"
+      },
+      {
+        "label": "视频观看 / Video Views",
+        "value": "420M"
       },
       {
         "label": "互动量 / Engagement",
         "value": "38M"
+      },
+      {
+        "label": "Consideration 总量 / Total",
+        "value": "3.2M"
+      },
+      {
+        "label": "GEO 可见度排名 / AI Visibility Rank",
+        "value": "#4"
       }
     ]
   },
@@ -1925,17 +1931,7 @@ function render() {
     '<div class="hero-stat"><div class="hero-stat-label">' + s.label + '</div><div class="hero-stat-value">' + s.value + '</div></div>'
   ).join('');
 
-  // --- KPI cards ---
-  document.getElementById('kpiGrid').innerHTML = D.kpis.map(k => {
-    let style = '';
-    if (k.borderLeft) style += 'border-left:4px solid ' + k.borderLeft + ';';
-    let valueStyle = k.valueColor ? 'color:' + k.valueColor + ';' : '';
-    let trendHtml = k.trend ? ' <span class="trend-arrow ' + k.trendClass + '">' + k.trend + '</span>' : '';
-    return '<div class="card kpi"' + (style ? ' style="' + style + '"' : '') + '>' +
-      '<div class="label">' + k.label + ' <span class="status-dot ' + k.statusDot + '"></span></div>' +
-      '<div class="value" style="' + valueStyle + '">' + k.value + trendHtml + '</div>' +
-      '<div class="sub">' + k.sub + '</div></div>';
-  }).join('');
+  
 
   // --- Overview table ---
   document.getElementById('overviewTbody').innerHTML = D.overview.map(r => {
