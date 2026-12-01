@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>菲律宾圣诞节营销看板 / PH Christmas Campaign Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+:root { --bg:#08111f; --bg2:#0f172a; --card:rgba(255,255,255,.95); --text:#0f172a; --muted:#475569; --blue:#2563eb; --orange:#ea580c; --green:#059669; --red:#dc2626; --purple:#7c3aed; --teal:#0f766e; --line:rgba(148,163,184,.18); }
+* { box-sizing:border-box; }
+body { margin:0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: linear-gradient(135deg, #f0f4ff 0%, #e8edf5 40%, #f5f7fb 100%); color:var(--text); }
+body::before { content:""; position:fixed; inset:0; pointer-events:none; background: radial-gradient(circle at 20% 20%, rgba(96,165,250,.08), transparent 30%), radial-gradient(circle at 80% 0%, rgba(167,139,250,.06), transparent 25%), radial-gradient(circle at 70% 85%, rgba(45,212,191,.05), transparent 28%); }
+.header { position:relative; overflow:hidden; padding:34px 32px 28px; color:#fff; background: linear-gradient(135deg, #2563eb 0%, #3b82f6 50%, #60a5fa 100%); border-bottom:1px solid rgba(255,255,255,.25); box-shadow: 0 8px 30px rgba(37,99,235,.18); }
+.header::after { content:""; position:absolute; right:-90px; top:-80px; width:260px; height:260px; border-radius:50%; background: radial-gradient(circle, rgba(255,255,255,.22), transparent 65%); }
+.header h1 { margin:0; font-size:30px; letter-spacing:.2px; }
+.header p { margin:10px 0 0; opacity:.92; font-size:13px; }
+.container { max-width: 1320px; margin:0 auto; padding:24px; position:relative; z-index:1; }
+.grid { display:grid; gap:16px; }
+.kpis { grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); margin-bottom:16px; }
+.card { background:linear-gradient(180deg, rgba(255,255,255,.98), rgba(250,252,255,.96)); border:1px solid #e2e8f0; border-radius:18px; padding:18px 20px; box-shadow: 0 8px 22px rgba(15,23,42,.05); }
+.kpi { position:relative; overflow:hidden; }
+.kpi::after { content:""; position:absolute; inset:auto -20% -50% auto; width:110px; height:110px; border-radius:50%; background: radial-gradient(circle, rgba(96,165,250,.14), transparent 70%); }
+.kpi .label { font-size:12px; color:#334155; margin-bottom:8px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; display:flex; justify-content:space-between; align-items:center; }
+.kpi .value { font-size:30px; font-weight:900; line-height:1.05; color:#020617; display:flex; align-items:center; gap:8px; }
+.kpi .sub { font-size:12px; margin-top:8px; color:#475569; }
+.trend-arrow { font-size:14px; font-weight:700; }
+.trend-up { color:#059669; }
+.trend-down { color:#dc2626; }
+.trend-flat { color:#64748b; }
+.status-dot { width:8px; height:8px; border-radius:50%; display:inline-block; }
+.status-green { background:#10b981; box-shadow:0 0 6px rgba(16,185,129,.6); }
+.status-yellow { background:#f59e0b; box-shadow:0 0 6px rgba(245,158,11,.6); }
+.status-red { background:#ef4444; box-shadow:0 0 6px rgba(239,68,68,.6); }
+.hero { background:linear-gradient(135deg, rgba(99,102,241,.98), rgba(168,85,247,.96)); border-radius:24px; padding:28px; margin-bottom:18px; color:#fff; box-shadow:0 24px 60px rgba(0,0,0,.18); position:relative; overflow:hidden; border:1px solid rgba(255,255,255,.14); }
+.hero::before { content:""; position:absolute; right:-60px; top:-60px; width:200px; height:200px; border-radius:50%; background:radial-gradient(circle, rgba(255,255,255,.15), transparent 70%); }
+.hero h3 { margin:0 0 12px; font-size:22px; font-weight:800; }
+.hero-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:16px; margin-top:16px; }
+.hero-stat { background:rgba(255,255,255,.15); border-radius:12px; padding:14px; backdrop-filter:blur(8px); }
+.hero-stat-label { font-size:11px; opacity:.85; margin-bottom:6px; font-weight:600; }
+.hero-stat-value { font-size:20px; font-weight:900; }
+.section { background:linear-gradient(180deg, rgba(255,255,255,.98), rgba(250,252,255,.96)); border:1px solid #e2e8f0; border-radius:22px; padding:20px; box-shadow: 0 8px 26px rgba(15,23,42,.06); margin-bottom:16px; }
+.section h2 { margin:0 0 12px; font-size:17px; color:#0f172a; }
+.chart { position:relative; height:340px; }
+.two-col { display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
+
+/* ========== MOBILE RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .header { padding:20px 16px 18px; }
+  .header h1 { font-size:18px; line-height:1.3; }
+  .header p { font-size:11px; }
+  .container { padding:12px; }
+  .grid { gap:10px; }
+  .kpis { grid-template-columns: repeat(2,1fr); gap:10px; }
+  .card { padding:12px 14px; border-radius:14px; }
+  .kpi .label { font-size:10px; }
+  .kpi .value { font-size:22px; }
+  .kpi .sub { font-size:10px; margin-top:4px; }
+  .hero { padding:18px; border-radius:18px; margin-bottom:12px; }
+  .hero h3 { font-size:16px; }
+  .hero p { font-size:11px !important; }
+  .hero-stats { grid-template-columns: repeat(2,1fr); gap:10px; }
+  .hero-stat { padding:10px; }
+  .hero-stat-value { font-size:16px; }
+  .hero-stat-label { font-size:9px; }
+  .section { padding:14px; border-radius:16px; margin-bottom:12px; }
+  .section h2 { font-size:14px; }
+  .chart { height:240px; }
+  .two-col { grid-template-columns:1fr; }
+  .table { font-size:11px; }
+  .table th, .table td { padding:8px 6px; }
+  .leaderboard { grid-template-columns: repeat(2,1fr); gap:10px; }
+  .leaderboard-card { padding:12px; }
+  .leaderboard-rank { font-size:20px; }
+  .leaderboard-name { font-size:11px; }
+  .leaderboard-value { font-size:18px; }
+  .alert-banner { font-size:11px; padding:10px 12px; }
+  .note { font-size:10px; }
+  .badge { font-size:10px; padding:3px 8px; }
+  /* 竞品对比区移动端 */
+  .competitor-compare-grid { grid-template-columns:1fr !important; }
+  .competitor-compare .chart { height:220px; }
+  .competitor-compare .table { font-size:10px; white-space:nowrap; }
+  .competitor-compare .table th,
+  .competitor-compare .table td { padding:6px 4px; }
+  /* 关键词/评论洞察卡片 */
+  div[style*="grid-template-columns:repeat(auto-fit,minmax(280px"] { grid-template-columns:1fr !important; }
+  div[style*="grid-template-columns:repeat(auto-fit,minmax(200px"] { grid-template-columns:1fr 1fr !important; }
+  div[style*="grid-template-columns:repeat(auto-fit,minmax(220px"] { grid-template-columns:1fr 1fr !important; }
+  div[style*="grid-template-columns:repeat(auto-fit,minmax(160px"] { grid-template-columns: repeat(2,1fr) !important; }
+}
+
+@media (max-width: 480px) {
+  .header h1 { font-size:16px; }
+  .kpis { grid-template-columns: 1fr; }
+  .hero-stats { grid-template-columns: 1fr; }
+  .leaderboard { grid-template-columns: 1fr; }
+  .chart { height:200px; }
+  div[style*="grid-template-columns:repeat(auto-fit,minmax(200px"] { grid-template-columns:1fr !important; }
+  div[style*="grid-template-columns:repeat(auto-fit,minmax(160px"] { grid-template-columns:1fr 1fr !important; }
+}
+.badge { display:inline-block; padding:4px 10px; border-radius:999px; background:#dbeafe; color:#1d4ed8; font-size:12px; font-weight:700; margin-right:6px; }
+.badge-purple { background:#ede9fe; color:#6d28d9; }
+.badge-green { background:#dcfce7; color:#047857; }
+.badge-google { background:#fef3c7; color:#92400e; font-weight:800; }
+.badge-tiktok { background:#fce7f3; color:#be185d; font-weight:800; }
+.section-google { border-left:4px solid #f59e0b; background:linear-gradient(180deg, rgba(254,243,199,.3), rgba(250,252,255,.96)); }
+.section-tiktok { border-left:4px solid #ec4899; background:linear-gradient(180deg, rgba(252,231,243,.3), rgba(250,252,255,.96)); }
+.note { color:#334155; font-size:12px; margin-top:8px; line-height:1.5; }
+.table { width:100%; border-collapse:separate; border-spacing:0; font-size:13px; overflow:hidden; border-radius:14px; color:#0f172a; } .table th, .table td { padding:11px 10px; border-bottom:1px solid #e2e8f0; text-align:left; } .table th { color:#0f172a; background:linear-gradient(180deg,#f8fbff,#eef4ff); font-weight:800; } .table tbody tr:nth-child(even) td { background:#fbfdff; }
+.table tbody tr:hover td { background:#f1f7ff; }
+.leaderboard { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-top:16px; }
+.leaderboard-card { background:linear-gradient(135deg, rgba(255,255,255,.95), rgba(248,250,252,.95)); border:1px solid rgba(148,163,184,.2); border-radius:14px; padding:16px; transition:all .2s; position:relative; overflow:hidden; }
+.leaderboard-card:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(0,0,0,.1); }
+.leaderboard-card.gold { background:linear-gradient(135deg, rgba(251,191,36,.15), rgba(245,158,11,.1)); border-color:rgba(251,191,36,.4); }
+.leaderboard-rank { font-size:24px; font-weight:900; margin-bottom:8px; }
+.leaderboard-name { font-size:13px; font-weight:700; color:#0f172a; margin-bottom:10px; line-height:1.4; }
+.leaderboard-name a { color:#2563eb; text-decoration:none; }
+.leaderboard-name a:hover { text-decoration:underline; }
+.leaderboard-value { font-size:22px; font-weight:900; color:#059669; }
+.alert-banner { background:linear-gradient(135deg, rgba(59,130,246,.12), rgba(96,165,250,.08)); border:1px solid rgba(59,130,246,.25); border-radius:12px; padding:12px 16px; margin-bottom:16px; display:flex; align-items:center; gap:10px; font-size:13px; color:#1e40af; }
+.empty-state { text-align:center; padding:40px 20px; color:#94a3b8; font-size:14px; border:2px dashed #e2e8f0; border-radius:12px; margin-top:16px; }
+.status-tag { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; }
+.status-tag-green { background:#dcfce7; color:#047857; }
+.status-tag-yellow { background:#fef3c7; color:#92400e; }
+.status-tag-red { background:#fee2e2; color:#991b1b; }
+
+/* Christmas edition: festive evergreen, cranberry and warm-gold accents */
+:root { --bg:#10251d; --bg2:#143326; --blue:#176b45; --green:#17834f; --red:#b42335; --orange:#c58a17; --purple:#b42335; --teal:#176b45; }
+body { background:linear-gradient(135deg,#f5f7f2 0%,#eef4ed 48%,#fff8e8 100%); }
+body::before { background:radial-gradient(circle at 18% 12%,rgba(180,35,53,.08),transparent 28%),radial-gradient(circle at 82% 8%,rgba(197,138,23,.12),transparent 24%),radial-gradient(circle at 75% 88%,rgba(23,131,79,.08),transparent 30%); }
+.header { background:linear-gradient(120deg,#9f1d32 0%,#14623e 52%,#b8871b 100%); box-shadow:0 8px 30px rgba(20,98,62,.2); }
+.header::before { content:"✦  ❄  ✧  ❄  ✦"; position:absolute; right:28px; bottom:10px; color:rgba(255,255,255,.45); font-size:22px; letter-spacing:12px; pointer-events:none; }
+.hero { background:linear-gradient(135deg,#176b45,#9f1d32 66%,#b8871b); }
+.alert-banner { background:linear-gradient(135deg,rgba(180,35,53,.10),rgba(23,131,79,.09)); border-color:rgba(180,35,53,.25); color:#7f1d2d; }
+.section-google { border-left-color:#c58a17; }
+.section-tiktok { border-left-color:#17834f; }
+.badge-google { background:#fff2cc;color:#8a5a00; }
+.badge-tiktok { background:#dff4e7;color:#176b45; }
+.snowflake { position:fixed;top:-24px;z-index:5;color:rgba(255,255,255,.8);text-shadow:0 0 8px rgba(255,255,255,.9);pointer-events:none;animation:snowfall linear infinite; }
+@keyframes snowfall { to { transform:translate3d(30px,110vh,0) rotate(360deg); } }
+.demo-ribbon { display:inline-block;margin-left:10px;padding:4px 9px;border-radius:999px;background:#fff3cd;color:#7c4a03;font-size:11px;font-weight:800;vertical-align:middle; }
+
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>🇵🇭 🎄 菲律宾圣诞节营销看板 / PH Christmas Campaign Dashboard 🎁</h1>
+  <p id="headerSub"></p>
+  <span class="demo-ribbon">DEMO DATA · 演示假数据，非真实投放表现</span>
+</div>
+<div class="container">
+  <div class="alert-banner">
+    <span style="font-size:18px;">🎄</span>
+    <span id="alertBannerText"></span>
+  </div>
+
+  <!-- 1. 整体战报摘要 / Executive Summary -->
+  <div class="hero">
+    <h3>📊 整体战报摘要 / Executive Summary</h3>
+    <p id="heroDesc" style="margin:0;opacity:.95;font-size:13px;"></p>
+    <div class="hero-stats" id="heroStats"></div>
+  </div>
+
+  <!-- 2. KPI小卡 / KPI Cards -->
+  <div class="grid kpis" id="kpiGrid"></div>
+
+  <!-- 3. 一页总览 / Overview -->
+  <div class="section">
+    <h2><span class="badge badge-purple">📋</span>一页总览 / Overview</h2>
+    <table class="table">
+      <thead>
+        <tr><th>Status / 状态</th><th>Metric / 指标</th><th>Current / 当前值</th><th>Target / 目标</th><th>Date / 日期</th></tr>
+      </thead>
+      <tbody id="overviewTbody"></tbody>
+    </table>
+    <div class="note">Data source: Christmas campaign Feishu sheet (pending) / 数据源：圣诞活动飞书表（待接入） · <span class="status-tag status-tag-green">●</span> On track / 达标 <span class="status-tag status-tag-yellow">●</span> Near target / 接近目标 <span class="status-tag status-tag-red">●</span> Gap / pending / 差距较大/待更新</div>
+  </div>
+
+  <!-- 4. 高曝光视频排行榜 / Top Video Leaderboard -->
+  <div class="section">
+    <h2><span class="badge" style="background:#fef3c7;color:#92400e;">🏆</span>高曝光视频排行榜 / Top Video Leaderboard</h2>
+    <div class="leaderboard" id="topVideosContainer"></div>
+    <div class="note">Demo source: placeholder video ranking / 演示数据：视频曝光示例榜</div>
+  </div>
+
+  <!-- 5. KOL高曝光视频排行榜 / KOL Video Leaderboard -->
+  <div class="section">
+    <h2><span class="badge badge-purple">🏎️</span>KOL高曝光视频排行榜 / KOL Video Leaderboard</h2>
+    <div class="leaderboard" id="kolVideosContainer"></div>
+    <div class="note">Demo source: placeholder creator ranking / 演示数据：达人曝光示例榜 · Connect new Feishu sheet later</div>
+  </div>
+
+  <!-- 6. Google SOV Charts -->
+  <div class="section section-google">
+    <h2><span class="badge badge-google">Google</span>品牌 & 产品 SOV 趋势 / Brand & Product SOV Trend</h2>
+    <div class="two-col" style="margin-top:12px;">
+      <div>
+        <div class="chart"><canvas id="googleBrandChart"></canvas></div>
+        <div class="note" id="googleBrandNote"></div>
+      </div>
+      <div>
+        <div class="chart"><canvas id="googleProductChart"></canvas></div>
+        <div class="note" id="googleProductNote"></div>
+      </div>
+    </div>
+    <!-- Competitor Comparison / 竞品对比 -->
+    <div class="competitor-compare" style="margin-top:18px;">
+      <h3 style="margin:0 0 12px;font-size:15px;color:#0f172a;">📊 产品 SOV 竞品对比 / Product SOV vs Competitors</h3>
+      <div class="chart"><canvas id="productSovCompareChart"></canvas></div>
+      <div class="note" id="competitorCompareNote" style="margin-bottom:10px;"></div>
+      <div style="background:linear-gradient(135deg,#fff5f3,#edf8f0 55%,#fff8e6);border-radius:16px;padding:24px;text-align:center;border:1px solid #e8c879;">
+        <div style="display:inline-block;padding:10px 24px;background:linear-gradient(135deg,#9f1d32,#176b45);color:#fff;border-radius:8px;font-size:12px;font-weight:700;box-shadow:0 4px 14px rgba(23,107,69,.24);">🎁 圣诞竞品趋势区域 · 待接入活动数据 / Christmas trends placeholder</div>
+        <div style="font-size:10px;color:#7c6f53;margin-top:10px;">演示占位：关联圣诞活动关键词后再展示，不代表实时数据 / Demo placeholder — not live data</div>
+      </div>
+      <div class="note" id="competitorCompareInsight"></div>
+    </div>
+  </div>
+
+  <!-- 7. TikTok SOV Chart -->
+  <div class="section section-tiktok">
+    <h2><span class="badge badge-tiktok">TikTok</span>Video View & Search SOV 趋势 / Trend</h2>
+    <div class="chart"><canvas id="ttSovChart"></canvas></div>
+    <div class="note" id="ttSovNote"></div>
+  </div>
+
+  <!-- 8. Consideration Trend -->
+  <div class="section">
+    <h2><span class="badge badge-green">Consideration</span>趋势 / Trend</h2>
+    <div class="chart"><canvas id="considerationChart"></canvas></div>
+    <div class="note" id="considerationNote"></div>
+  </div>
+
+  <!-- 9. Spend & Progress -->
+  <div class="section">
+    <h2><span class="badge badge-purple">投放进度 / Delivery</span>消耗金额 & 消耗进度 & 曝光完成进度 / Spend & Progress</h2>
+    <div class="chart" style="height:300px;"><canvas id="spendChart"></canvas></div>
+  </div>
+
+  <!-- 10. Audience Insights -->
+  <div class="section">
+    <h2><span class="badge">受众洞察 / Audience Insights</span></h2>
+    
+    <div style="margin-bottom:16px;">
+      <h3 style="margin:0 0 12px;font-size:15px;color:#0f172a;"> 平台表现对比 / Platform Performance</h3>
+      <div id="platformMetrics" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;"></div>
+    </div>
+    <div>
+      <h3 style="margin:0 0 12px;font-size:15px;color:#0f172a;">🎯 TikTok CPM 分人群 / By Audience</h3>
+      <table class="table">
+        <thead>
+          <tr><th>Audience / 人群</th><th>Cost ($)</th><th>CPM ($)</th><th>CPE ($)</th><th>VTR</th></tr>
+        </thead>
+        <tbody id="ttAudienceTbody"></tbody>
+      </table>
+    </div>
+    <div style="margin-top:16px;">
+      <h3 style="margin:0 0 12px;font-size:15px;color:#0f172a;"> FB&IG CPM 分人群 / By Audience</h3>
+      <table class="table">
+        <thead>
+          <tr><th>Audience / 人群</th><th>Cost ($)</th><th>CPM ($)</th><th>CPE ($)</th><th>VTR</th></tr>
+        </thead>
+        <tbody id="fbigAudienceTbody"></tbody>
+      </table>
+    </div>
+    <div class="note" style="margin-top:12px;">Demo data: audience insight examples / 演示假数据：受众洞察示例（待接入圣诞数据）</div>
+
+  </div>
+
+  <!-- 11. Keyword Analysis -->
+  <div class="section" style="border-left:4px solid #7c3aed;">
+    <h2><span class="badge" style="background:#ede9fe;color:#6d28d9;">🔍</span>关键词分析 / Keyword Analysis</h2>
+    <div class="note" id="keywordWindow" style="margin-bottom:14px;"></div>
+
+    <div id="keywordStats" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px;"></div>
+
+    <div id="keywordBreakdown" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:18px;"></div>
+
+    <h3 style="margin:0 0 12px;font-size:15px;color:#0f172a;">🏆 TOP 10 高曝光视频 / Top 10 Videos by Impressions</h3>
+    <div class="leaderboard" id="keywordTopVideos" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));"></div>
+
+    <div id="keywordInsights" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:18px;"></div>
+    <div class="note" style="margin-top:14px;">Demo data: Christmas keyword examples / 演示假数据：圣诞关键词示例（待接入）</div>
+  </div>
+  <!-- 12. Paid Comment Insights -->
+  <div class="section" style="border-left:4px solid #ec4899;">
+    <h2><span class="badge" style="background:#fce7f3;color:#be185d;">💬</span>Paid Comment 评论洞察 / Paid Comment Insights</h2>
+    <div class="note" id="paidCommentWindow" style="margin-bottom:14px;"></div>
+
+    <div id="paidCommentStats" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px;"></div>
+
+    <h3 style="margin:0 0 12px;font-size:15px;color:#0f172a;">🎯 受众分布 / Audience Breakdown</h3>
+    <table class="table" style="margin-bottom:18px;">
+      <thead><tr><th>Audience / 受众</th><th>Comments / 评论数</th><th>Likes / 点赞</th><th>Avg Likes / 均赞</th></tr></thead>
+      <tbody id="paidCommentAudienceTbody"></tbody>
+    </table>
+
+    <h3 style="margin:0 0 12px;font-size:15px;color:#0f172a;">📹 素材评论排行 / Top Materials by Comments</h3>
+    <table class="table" style="margin-bottom:18px;">
+      <thead><tr><th>Material / 素材</th><th>Comments / 评论</th><th>Likes / 点赞</th></tr></thead>
+      <tbody id="paidCommentMaterialsTbody"></tbody>
+    </table>
+
+    <div id="paidCommentInsights" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-bottom:14px;"></div>
+    <div class="note">Demo data: fictional Christmas comment sample / 演示假数据：圣诞评论样例（待接入）</div>
+  </div>
+</div>
+<script>
+// ============================================================
+// DATA CONFIGURATION / 数据配置
+// ============================================================
+const D = {
+  updatedDate: 'DEMO · 2026-12-01',
+  dataAsOf: '12/01 DEMO',
+  alertBanner: '🎄 圣诞活动演示数据（全部为假数据，仅展示看板结构；接入飞书数据表后再替换）。 / Christmas campaign DEMO ONLY — all metrics are fictional placeholders.',
+  hero: {
+    "desc": "圣诞活动示例：Product SOV 18.6%、Consideration 3.2M、全网曝光 680M、互动 38M。全部为演示假数据，等待接入圣诞活动飞书表。 / Christmas campaign sample metrics — fictional demo data.",
+    "stats": [
+      {
+        "label": "Google 产品 SOV / Product SOV",
+        "value": "18.6%"
+      },
+      {
+        "label": "圣诞兴趣总量 / Total",
+        "value": "3.2M"
+      },
+      {
+        "label": "圣诞活动总曝光 / Total Impressions",
+        "value": "680M"
+      },
+      {
+        "label": "互动量 / Engagement",
+        "value": "38M"
+      }
+    ]
+  },
+  kpis: [
+    {
+      "label": "TikTok Video View SOV",
+      "statusDot": "status-red",
+      "value": "18.6%",
+      "trend": "↑",
+      "trendClass": "trend-up",
+      "sub": "Target / 目标 20% · As of / 截至 11/30 DEMO",
+      "borderLeft": null,
+      "valueColor": null
+    },
+    {
+      "label": "TikTok Search SOV",
+      "statusDot": "status-red",
+      "value": "12.4%",
+      "trend": "↑",
+      "trendClass": "trend-up",
+      "sub": "Target / 目标 13% · As of / 截至 11/30 DEMO",
+      "borderLeft": null,
+      "valueColor": null
+    },
+    {
+      "label": "TikTok曝光量 / TikTok Impressions",
+      "statusDot": "status-red",
+      "value": "420M",
+      "trend": "↑",
+      "trendClass": "trend-up",
+      "sub": "Target / 目标 700M · Progress / 进度 74.81% · As of / 截至 11/30 DEMO",
+      "borderLeft": "#3b82f6",
+      "valueColor": "#3b82f6"
+    },
+    {
+      "label": "Meta曝光量 / Meta Impressions",
+      "statusDot": "status-green",
+      "value": "250M",
+      "trend": "↑",
+      "trendClass": "trend-up",
+      "sub": "As of / 截至 12/01 DEMO",
+      "borderLeft": "#ef4444",
+      "valueColor": "#ef4444"
+    },
+    {
+      "label": "YouTube曝光量 / YouTube Impressions",
+      "statusDot": "status-green",
+      "value": "10M",
+      "trend": "↑",
+      "trendClass": "trend-up",
+      "sub": "As of / 截至 11/30 DEMO",
+      "borderLeft": "#f59e0b",
+      "valueColor": "#f59e0b"
+    },
+    {
+      "label": "互动量 / Engagement",
+      "statusDot": "status-green",
+      "value": "38M",
+      "trend": "↑",
+      "trendClass": "trend-up",
+      "sub": "Industry share / 行业占比：12.31%% · Rank / 排名 #2 · As of / 截至 11/30 DEMO",
+      "borderLeft": "#ec4899",
+      "valueColor": "#ec4899"
+    }
+  ],
+  overview: [
+    {
+      "status": "green",
+      "metric": "Google 品牌 SOV / Brand SOV",
+      "current": "16.13%",
+      "target": "—",
+      "date": "12/01 DEMO"
+    },
+    {
+      "status": "red",
+      "metric": "Google 产品 SOV / Product SOV",
+      "current": "18.6%",
+      "target": "—",
+      "date": "12/01 DEMO"
+    },
+    {
+      "status": "red",
+      "metric": "TikTok VV SOV",
+      "current": "18.6%",
+      "target": "20%",
+      "date": "11/30 DEMO"
+    },
+    {
+      "status": "red",
+      "metric": "TikTok Search SOV",
+      "current": "12.4%",
+      "target": "13%",
+      "date": "11/30 DEMO"
+    },
+    {
+      "status": "red",
+      "metric": "TikTok曝光量 / Impressions",
+      "current": "420M",
+      "target": "700M",
+      "date": "11/30 DEMO"
+    },
+    {
+      "status": "green",
+      "metric": "Meta曝光量 / Impressions",
+      "current": "250M",
+      "target": "—",
+      "date": "12/01 DEMO"
+    },
+    {
+      "status": "green",
+      "metric": "YouTube曝光量 / Impressions",
+      "current": "10M",
+      "target": "—",
+      "date": "11/30 DEMO"
+    },
+    {
+      "status": "green",
+      "metric": "圣诞活动总曝光 / Total Impressions",
+      "current": "680M",
+      "target": "1000M+",
+      "date": "TT 11/30 DEMO / Meta 12/01 DEMO"
+    },
+    {
+      "status": "green",
+      "metric": "互动量 / Engagement",
+      "current": "38M",
+      "target": "—",
+      "date": "11/30 DEMO"
+    },
+    {
+      "status": "green",
+      "metric": "互动率行业排名 / Engagement Rank",
+      "current": "#2",
+      "target": "Top 3",
+      "date": "11/30 DEMO"
+    },
+    {
+      "status": "red",
+      "metric": "圣诞兴趣总量 / Total",
+      "current": "3.2M",
+      "target": "7M",
+      "date": "11/30 DEMO"
+    },
+    {
+      "status": "red",
+      "metric": "消耗进度 / Spend Progress",
+      "current": "68.77%",
+      "target": "—",
+      "date": "12/01 DEMO"
+    },
+    {
+      "status": "red",
+      "metric": "曝光完成进度 / Exposure Progress",
+      "current": "74.81%",
+      "target": "—",
+      "date": "11/30 DEMO"
+    }
+  ],
+  topVideos: [
+    {
+      "rank": "🥇",
+      "name": "Christmas TVC Demo",
+      "url": "#",
+      "value": "22.6M",
+      "gold": true
+    },
+    {
+      "rank": "🥈",
+      "name": "Holiday Story Demo",
+      "url": "#",
+      "value": "18.7M",
+      "gold": false
+    },
+    {
+      "rank": "🥉",
+      "name": "Festive Remix Demo",
+      "url": "#",
+      "value": "12.7M",
+      "gold": false
+    },
+    {
+      "rank": "🏅",
+      "name": "Gift Finder Demo",
+      "url": "#",
+      "value": "11.8M",
+      "gold": false
+    },
+    {
+      "rank": "🏅",
+      "name": "Holiday Teaser Demo",
+      "url": "#",
+      "value": "8.8M",
+      "gold": false
+    }
+  ],
+  kolVideos: [
+    {
+      "rank": "🥇",
+      "name": "Creator A (Demo)",
+      "url": "#",
+      "value": "8.4M",
+      "gold": true
+    },
+    {
+      "rank": "🥈",
+      "name": "Creator B (Demo)",
+      "url": "#",
+      "value": "6.5M",
+      "gold": false
+    },
+    {
+      "rank": "🥉",
+      "name": "Creator C (Demo)",
+      "url": "#",
+      "value": "5.9M",
+      "gold": false
+    },
+    {
+      "rank": "🏅",
+      "name": "Creator D (Demo)",
+      "url": "#",
+      "value": "5.7M",
+      "gold": false
+    },
+    {
+      "rank": "🏅",
+      "name": "Creator E (Demo)",
+      "url": "#",
+      "value": "4.9M",
+      "gold": false
+    }
+  ],
+  googleSov: {
+    "labels": [
+      "11/22",
+      "11/23",
+      "11/24",
+      "11/25",
+      "11/26",
+      "11/27",
+      "11/28",
+      "11/29",
+      "11/30",
+      "11/1",
+      "11/2",
+      "11/3",
+      "11/4",
+      "11/5",
+      "11/6",
+      "11/7",
+      "11/8",
+      "11/9",
+      "11/10",
+      "11/11",
+      "11/12",
+      "11/30 DEMO",
+      "11/14",
+      "11/15",
+      "11/16",
+      "11/17",
+      "11/18",
+      "11/19",
+      "11/20",
+      "11/21",
+      "11/30 DEMO",
+      "11/30 DEMO",
+      "11/24",
+      "11/25",
+      "11/26",
+      "11/27",
+      "11/30 DEMO",
+      "12/01 DEMO"
+    ],
+    "brand": [
+      15.32,
+      15.24,
+      15.41,
+      15.62,
+      15.44,
+      16.74,
+      15.44,
+      15.55,
+      15.36,
+      15.33,
+      15.44,
+      15.65,
+      15.13,
+      15.47,
+      15.59,
+      15.53,
+      15.59,
+      15.44,
+      15.73,
+      15.73,
+      15.91,
+      15.59,
+      15.65,
+      15.44,
+      15.69,
+      15.69,
+      15.81,
+      15.94,
+      16,
+      16.22,
+      16.26,
+      16.41,
+      16.19,
+      16.24,
+      16.13,
+      16.18,
+      16.29,
+      16.13
+    ],
+    "product": [
+      6.67,
+      6.45,
+      8.57,
+      8.33,
+      10.26,
+      9.52,
+      11.63,
+      12.77,
+      13.43,
+      15.71,
+      16.67,
+      18.06,
+      18.07,
+      16.39,
+      18.18,
+      17.39,
+      16.84,
+      16.3,
+      17.71,
+      17.65,
+      17.12,
+      18.52,
+      18.35,
+      20.51,
+      19.83,
+      20.29,
+      21.13,
+      20.42,
+      21.52,
+      20.81,
+      19.86,
+      21.21,
+      20.57,
+      19.15,
+      20,
+      20.13,
+      19.86,
+      21.38
+    ],
+    "brandNote": "Brand SOV latest 16.13% (12/01 DEMO) / 品牌 SOV 最新 16.13%（12/01 DEMO）",
+    "productNote": "Product SOV latest 18.6% (12/01 DEMO) / 产品 SOV 最新 18.6%（12/01 DEMO）"
+  },
+  competitorCompare: {
+    "note": "圣诞活动关键词竞品对比 · 演示占位 / Christmas campaign query comparison · DEMO PLACEHOLDER",
+    "trendLink": "",
+    "dailyLinks": [],
+    "chartLabels": [
+      "11/22",
+      "11/23",
+      "11/24",
+      "11/25",
+      "11/26",
+      "11/27",
+      "11/28",
+      "11/29",
+      "11/30",
+      "11/1",
+      "11/2",
+      "11/3",
+      "11/4",
+      "11/5",
+      "11/6",
+      "11/7",
+      "11/8",
+      "11/9",
+      "11/10",
+      "11/11",
+      "11/12",
+      "11/30 DEMO",
+      "11/14",
+      "11/15",
+      "11/16",
+      "11/17",
+      "11/18",
+      "11/19",
+      "11/20",
+      "11/21",
+      "11/30 DEMO",
+      "11/30 DEMO",
+      "11/24",
+      "11/25",
+      "11/26",
+      "11/27",
+      "11/30 DEMO",
+      "12/01 DEMO"
+    ],
+    "datasets": [
+      {
+        "label": "Christmas Campaign (Demo)",
+        "data": [
+          6.67,
+          6.45,
+          8.57,
+          8.33,
+          10.26,
+          9.52,
+          11.63,
+          12.77,
+          13.43,
+          15.71,
+          16.67,
+          18.06,
+          18.07,
+          16.39,
+          18.18,
+          17.39,
+          16.84,
+          16.3,
+          17.71,
+          17.65,
+          17.12,
+          18.52,
+          18.35,
+          20.51,
+          19.83,
+          20.29,
+          21.13,
+          20.42,
+          21.52,
+          20.81,
+          19.86,
+          21.21,
+          20.57,
+          19.15,
+          20,
+          20.13,
+          19.86,
+          21.38
+        ],
+        "borderColor": "#059669",
+        "bg": "rgba(5,150,105,.15)",
+        "fill": true,
+        "dash": null,
+        "width": 3,
+        "pointRadius": 5
+      },
+      {
+        "label": "Competitor A",
+        "data": [],
+        "borderColor": "#7c3aed",
+        "bg": "rgba(124,58,237,.05)",
+        "fill": false,
+        "dash": [
+          4,
+          2
+        ],
+        "width": null,
+        "pointRadius": 3
+      },
+      {
+        "label": "Competitor B",
+        "data": [],
+        "borderColor": "#2563eb",
+        "bg": "rgba(37,99,235,.05)",
+        "fill": false,
+        "dash": [
+          4,
+          2
+        ],
+        "width": null,
+        "pointRadius": 3
+      },
+      {
+        "label": "Competitor C",
+        "data": [],
+        "borderColor": "#ea580c",
+        "bg": "rgba(234,88,12,.05)",
+        "fill": false,
+        "dash": [
+          4,
+          2
+        ],
+        "width": null,
+        "pointRadius": 3
+      }
+    ],
+    "table": [
+      {
+        "product": "Christmas Campaign",
+        "brand": "Christmas Demo",
+        "brandBold": true,
+        "brandColor": "#059669",
+        "sov": "18.6%",
+        "sovColor": "#059669",
+        "sovBold": true,
+        "sovSize": "16px",
+        "trend": "↑",
+        "trendClass": "trend-up",
+        "highlight": true
+      },
+      {
+        "product": "Competitor C",
+        "brand": "Competitor C (Demo)",
+        "brandBold": false,
+        "brandColor": null,
+        "sov": "~34%",
+        "sovColor": "#64748b",
+        "sovBold": false,
+        "sovSize": null,
+        "trend": "→",
+        "trendClass": "trend-flat",
+        "highlight": false
+      },
+      {
+        "product": "Competitor A",
+        "brand": "Competitor A (Demo)",
+        "brandBold": false,
+        "brandColor": null,
+        "sov": "~28%",
+        "sovColor": "#64748b",
+        "sovBold": false,
+        "sovSize": null,
+        "trend": "↓",
+        "trendClass": "trend-down",
+        "highlight": false
+      },
+      {
+        "product": "Competitor B",
+        "brand": "Competitor B (Demo)",
+        "brandBold": false,
+        "brandColor": null,
+        "sov": "~27%",
+        "sovColor": "#64748b",
+        "sovBold": false,
+        "sovSize": null,
+        "trend": "↓",
+        "trendClass": "trend-down",
+        "highlight": false
+      }
+    ],
+    "insight": "💡 圣诞活动竞品关键词和对标产品待确认；当前数字为演示假数据。/ Christmas campaign competitors and queries pending confirmation; current metrics are fictional demo data."
+  },
+  ttSov: {
+    "labels": [
+      "11/19",
+      "11/20",
+      "11/21",
+      "11/22",
+      "11/23",
+      "11/24",
+      "11/25",
+      "11/26",
+      "11/27",
+      "11/28",
+      "11/29",
+      "11/30",
+      "11/1",
+      "11/2",
+      "11/3",
+      "11/4",
+      "11/5",
+      "11/6",
+      "11/7",
+      "11/8",
+      "11/9",
+      "11/10",
+      "11/11",
+      "11/12",
+      "11/30 DEMO",
+      "11/14",
+      "11/15",
+      "11/16",
+      "11/17",
+      "11/18",
+      "11/19",
+      "11/20",
+      "11/21",
+      "11/30 DEMO",
+      "11/30 DEMO"
+    ],
+    "vvData": [
+      5.91,
+      5.86,
+      6.98,
+      4.87,
+      5.81,
+      8.65,
+      9.15,
+      9.99,
+      10.77,
+      12.48,
+      14.6,
+      17.66,
+      19.75,
+      29.57,
+      20.59,
+      18.46,
+      23.26,
+      21.64,
+      23.68,
+      24.84,
+      25.57,
+      22.47,
+      20.08,
+      15.43,
+      13.47,
+      13.47,
+      10.36,
+      13.06,
+      13.46,
+      16.75,
+      18.66,
+      17.48,
+      15.34,
+      14.83,
+      13.15
+    ],
+    "searchData": [
+      null,
+      10.46,
+      10.2,
+      10.4,
+      10.37,
+      10.59,
+      10.9,
+      10.58,
+      10.41,
+      10.39,
+      10.24,
+      10.94,
+      12.01,
+      12.16,
+      11.29,
+      11.24,
+      10.85,
+      10.46,
+      10.21,
+      10.59,
+      10.93,
+      10.94,
+      11.18,
+      10.59,
+      10.73,
+      10.81,
+      10.79,
+      10.93,
+      10.7,
+      10.6,
+      10.84,
+      10.57,
+      10.18,
+      10.37,
+      null
+    ],
+    "note": "VV SOV latest 18.6% (11/30 DEMO); Search SOV latest 12.4% (11/30 DEMO) / VV SOV 最新 18.6%（11/30 DEMO）；Search SOV 最新 12.4%（11/30 DEMO）"
+  },
+  consideration: {
+    "labels": [
+      "11/1",
+      "11/2",
+      "11/3",
+      "11/4",
+      "11/5",
+      "11/6",
+      "11/7",
+      "11/8",
+      "11/9",
+      "11/10",
+      "11/11",
+      "11/12",
+      "11/13",
+      "11/14",
+      "11/15",
+      "11/16",
+      "11/17",
+      "11/18",
+      "11/19",
+      "11/20",
+      "11/21",
+      "11/22",
+      "11/23",
+      "11/24",
+      "11/25",
+      "11/26",
+      "11/27",
+      "11/28",
+      "11/29",
+      "11/30",
+      "11/1",
+      "11/2",
+      "11/3",
+      "11/4",
+      "11/5",
+      "11/6",
+      "11/7",
+      "11/8",
+      "11/9",
+      "11/10",
+      "11/11",
+      "11/12",
+      "11/30 DEMO",
+      "11/14",
+      "11/15",
+      "11/16",
+      "11/17",
+      "11/18",
+      "11/19",
+      "11/20",
+      "11/21",
+      "11/30 DEMO",
+      "11/30 DEMO",
+      "11/24",
+      "11/25",
+      "11/26",
+      "11/27",
+      "11/30 DEMO"
+    ],
+    "brandData": [
+      2089916,
+      2046584,
+      2039830,
+      2092499,
+      2277829,
+      2624653,
+      2771283,
+      3106841,
+      3539842,
+      3540106,
+      3507328,
+      3494628,
+      3477955,
+      3560376,
+      3740292,
+      3752809,
+      3735487,
+      3821243,
+      3689704,
+      3372097,
+      2953133,
+      2871458,
+      2497108,
+      2046936,
+      2063109,
+      2082804,
+      2116158,
+      2218912,
+      2180228,
+      2121159,
+      2179502,
+      2387021,
+      2381585,
+      2491980,
+      2575028,
+      2737695,
+      2867008,
+      3003358,
+      3155097,
+      3321226,
+      3361884,
+      3346555,
+      3289155,
+      3317353,
+      3239496,
+      3174386,
+      3012676,
+      3021191,
+      3007439,
+      3007794,
+      2919942,
+      2766628,
+      2691355,
+      2571891,
+      2422521,
+      2351412,
+      2333145,
+      2306735
+    ],
+    "industryData": [
+      2659331,
+      2647541,
+      2654025,
+      2719212,
+      2897390,
+      3148738,
+      3243339,
+      3566055,
+      3963690,
+      4018355,
+      4028618,
+      4088046,
+      4129734,
+      4149206,
+      4259073,
+      4278714,
+      4276787,
+      4353727,
+      4278515,
+      4071568,
+      3820202,
+      3890857,
+      3658237,
+      3353637,
+      3328297,
+      3330730,
+      3326506,
+      3313913,
+      3267573,
+      3197379,
+      3152750,
+      3174641,
+      3109538,
+      3092077,
+      3041789,
+      3094704,
+      3022517,
+      3069004,
+      3122313,
+      3227735,
+      3231415,
+      3191094,
+      3148878,
+      3127893,
+      3096330,
+      3079115,
+      3051496,
+      3039335,
+      2999887,
+      2998208,
+      2951682,
+      2871631,
+      2812121,
+      2799153,
+      2733703,
+      2725354,
+      2737608,
+      2764099
+    ],
+    "note": "Brand Consideration latest 3.2M (11/30 DEMO). / 本品牌 Consideration 最新 3.2M（11/30 DEMO）。"
+  },
+  spend: {
+    "labels": [
+      "11/19",
+      "11/20",
+      "11/21",
+      "11/22",
+      "11/23",
+      "11/24",
+      "11/25",
+      "11/26",
+      "11/27",
+      "11/28",
+      "11/29",
+      "11/30",
+      "11/1",
+      "11/2",
+      "11/3",
+      "11/4",
+      "11/5",
+      "11/6",
+      "11/7",
+      "11/8",
+      "11/9",
+      "11/10",
+      "11/11",
+      "11/12",
+      "11/30 DEMO",
+      "11/14",
+      "11/15",
+      "11/16",
+      "11/17",
+      "11/18",
+      "11/19",
+      "11/20",
+      "11/21",
+      "11/30 DEMO",
+      "11/30 DEMO",
+      "11/24",
+      "11/25",
+      "11/26",
+      "11/27",
+      "11/30 DEMO",
+      "12/01 DEMO"
+    ],
+    "dailySpend": [
+      0,
+      0,
+      250,
+      0,
+      29.34,
+      251.33,
+      515.68,
+      751.43,
+      1136,
+      1485.44,
+      2596.75,
+      4264.78,
+      3125.62,
+      31459.84,
+      3049.34,
+      3589.95,
+      3953.99,
+      4488.59,
+      6389.7,
+      6860.17,
+      7275.76,
+      7514.64,
+      6641.34,
+      3144.25,
+      1993.88,
+      1834.13,
+      1759.77,
+      1847.99,
+      2296.56,
+      2024.26,
+      1676.55,
+      2220.25,
+      2247.29,
+      2096.36,
+      2123.32,
+      2051.61,
+      1881.59,
+      811.55,
+      833.57,
+      833.01,
+      821.75
+    ],
+    "spendProgress": [
+      0,
+      0,
+      0.14,
+      0.14,
+      0.15,
+      0.29,
+      0.57,
+      0.98,
+      1.59,
+      2.4,
+      3.81,
+      6.12,
+      7.82,
+      24.89,
+      26.55,
+      28.5,
+      30.64,
+      33.08,
+      36.55,
+      40.27,
+      44.22,
+      48.3,
+      51.9,
+      53.61,
+      54.69,
+      55.69,
+      56.64,
+      57.64,
+      58.89,
+      59.99,
+      60.9,
+      62.1,
+      63.32,
+      64.46,
+      65.61,
+      66.73,
+      67.75,
+      68.00,
+      68.26,
+      68.52,
+      68.77
+    ],
+    "exposureProgress": [
+      0.71,
+      1.43,
+      2.21,
+      2.95,
+      3.61,
+      4.59,
+      5.72,
+      7.11,
+      8.85,
+      10.79,
+      12.99,
+      15.77,
+      18.29,
+      22.93,
+      26.15,
+      29.61,
+      32.94,
+      36.24,
+      39.9,
+      43.58,
+      47.24,
+      50.96,
+      53.89,
+      55.78,
+      57.37,
+      58.98,
+      60.44,
+      61.82,
+      63.51,
+      65.56,
+      67.58,
+      69.62,
+      71.48,
+      73.26,
+      74.81,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  audience: {
+    "platformMetrics": [
+      {
+        "label": "TikTok CPM",
+        "value": "$0.52",
+        "color": "#6d28d9",
+        "bg": "rgba(124,58,237,.12)",
+        "border": "rgba(124,58,237,.25)"
+      },
+      {
+        "label": "TikTok CPE",
+        "value": "$0.059",
+        "color": "#6d28d9",
+        "bg": "rgba(124,58,237,.12)",
+        "border": "rgba(124,58,237,.25)"
+      },
+      {
+        "label": "FB&IG CPM",
+        "value": "$0.36",
+        "color": "#1d4ed8",
+        "bg": "rgba(59,130,246,.12)",
+        "border": "rgba(59,130,246,.25)"
+      },
+      {
+        "label": "FB&IG CPE",
+        "value": "$0.005",
+        "color": "#1d4ed8",
+        "bg": "rgba(59,130,246,.12)",
+        "border": "rgba(59,130,246,.25)"
+      }
+    ],
+    "ttAudience": [
+      {
+        "name": "High-Intent Shoppers / 高意向购物人群",
+        "cost": "5,127.93",
+        "cpm": "0.27",
+        "cpe": "0.08",
+        "vtr": "95.1%",
+        "vtrHighlight": false
+      },
+      {
+        "name": "Competitor Considerers / 竞品考虑人群",
+        "cost": "3,142.02",
+        "cpm": "0.24",
+        "cpe": "0.07",
+        "vtr": "94.9%",
+        "vtrHighlight": false
+      },
+      {
+        "name": "Christmas Demo Fans & RMKT / 粉丝与再营销",
+        "cost": "3,141.34",
+        "cpm": "0.21",
+        "cpe": "0.06",
+        "vtr": "94.3%",
+        "vtrHighlight": false
+      },
+      {
+        "name": "Holiday Gift Shoppers / 节日送礼人群",
+        "cost": "2,523.44",
+        "cpm": "0.26",
+        "cpe": "0.08",
+        "vtr": "94.6%",
+        "vtrHighlight": false
+      },
+      {
+        "name": "Family Gift Buyers / 家庭送礼人群",
+        "cost": "2,287.90",
+        "cpm": "0.25",
+        "cpe": "0.07",
+        "vtr": "94.3%",
+        "vtrHighlight": false
+      },
+      {
+        "name": "Seasonal Shoppers / 节日购物人群",
+        "cost": "2,229.21",
+        "cpm": "0.26",
+        "cpe": "0.08",
+        "vtr": "94.2%",
+        "vtrHighlight": false
+      },
+      {
+        "name": "Competitor KWs",
+        "cost": "994.31",
+        "cpm": "8.55",
+        "cpe": "0.23",
+        "vtr": "84.5%",
+        "vtrHighlight": true
+      }
+    ],
+    "fbigAudience": [
+      {
+        "name": "High-Intent Shoppers / 高意向购物人群",
+        "cost": "1,614.00",
+        "cpm": "0.18",
+        "cpe": "0.004",
+        "vtr": "4.9%",
+        "vtrHighlight": false
+      },
+      {
+        "name": "Holiday Gift Shoppers / 节日送礼人群",
+        "cost": "1,156.95",
+        "cpm": "0.17",
+        "cpe": "0.004",
+        "vtr": "4.6%",
+        "vtrHighlight": false
+      },
+      {
+        "name": "Seasonal Shoppers / 节日购物人群",
+        "cost": "854.25",
+        "cpm": "0.17",
+        "cpe": "0.003",
+        "vtr": "6.7%",
+        "vtrHighlight": true
+      },
+      {
+        "name": "Competitor Considerers / 竞品考虑人群",
+        "cost": "802.06",
+        "cpm": "0.16",
+        "cpe": "0.003",
+        "vtr": "5.8%",
+        "vtrHighlight": true
+      },
+      {
+        "name": "Family Gift Buyers / 家庭送礼人群",
+        "cost": "783.68",
+        "cpm": "0.17",
+        "cpe": "0.003",
+        "vtr": "5.1%",
+        "vtrHighlight": false
+      },
+      {
+        "name": "Christmas Demo Fans / 粉丝与老用户",
+        "cost": "716.53",
+        "cpm": "0.18",
+        "cpe": "0.003",
+        "vtr": "6.7%",
+        "vtrHighlight": true
+      }
+    ]
+  },
+  keywords: {
+    "window": "Data window / 时间窗: 2026-11-20 ~ 2026-12-01 DEMO · Brand / 品牌: Christmas Demo · Source: TikTok Keyword Analysis",
+    "stats": [
+      {
+        "label": "总视频数 / Total Videos",
+        "value": "115",
+        "color": "#6d28d9",
+        "bg": "rgba(124,58,237,.12)",
+        "border": "rgba(124,58,237,.25)"
+      },
+      {
+        "label": "总曝光 / Total Impressions",
+        "value": "60.0M",
+        "color": "#1d4ed8",
+        "bg": "rgba(59,130,246,.12)",
+        "border": "rgba(59,130,246,.25)"
+      },
+      {
+        "label": "总互动 / Total Engagement",
+        "value": "5.86M",
+        "color": "#be185d",
+        "bg": "rgba(236,72,153,.12)",
+        "border": "rgba(236,72,153,.25)"
+      },
+      {
+        "label": "平均情感值 / Avg NSR",
+        "value": "0.85",
+        "color": "#047857",
+        "bg": "rgba(16,185,129,.12)",
+        "border": "rgba(16,185,129,.25)"
+      }
+    ],
+    "breakdown": [
+      {
+        "label": "官方视频 / Official",
+        "value": "18",
+        "color": "#1d4ed8",
+        "bg": "rgba(37,99,235,.1)",
+        "border": "rgba(37,99,235,.2)"
+      },
+      {
+        "label": "KOL/UGC 视频",
+        "value": "97",
+        "color": "#6d28d9",
+        "bg": "rgba(124,58,237,.1)",
+        "border": "rgba(124,58,237,.2)"
+      },
+      {
+        "label": "PayLater 相关",
+        "value": "4",
+        "color": "#c2410c",
+        "bg": "rgba(234,88,12,.1)",
+        "border": "rgba(234,88,12,.2)"
+      }
+    ],
+    "topVideos": [
+      {
+        "rank": "🥇",
+        "name": "Christmas Gift Guide Hero Demo",
+        "url": "#",
+        "value": "11.06M",
+        "extra": "互动 2.38M · NSR 0.77",
+        "gold": true
+      },
+      {
+        "rank": "🥈",
+        "name": "Holiday Story Demo",
+        "url": "#",
+        "value": "10.52M",
+        "extra": "互动 1.97M · NSR 0.90",
+        "gold": false
+      },
+      {
+        "rank": "🥉",
+        "name": "Holiday Teaser Demo",
+        "url": "#",
+        "value": "4.18M",
+        "extra": "互动 61.8K · NSR 0.62",
+        "gold": false
+      },
+      {
+        "rank": "🏅",
+        "name": "Gift Rush Demo",
+        "url": "#",
+        "value": "3.37M",
+        "extra": "互动 73.0K · NSR 0.82",
+        "gold": false
+      },
+      {
+        "rank": "🏅",
+        "name": "Christmas Countdown Demo",
+        "url": "#",
+        "value": "3.34M",
+        "extra": "互动 52.2K · NSR 1.00",
+        "gold": false
+      },
+      {
+        "rank": "🏅",
+        "name": "Holiday Moments Demo",
+        "url": "#",
+        "value": "3.21M",
+        "extra": "互动 139.7K · NSR 0.62",
+        "gold": false
+      },
+      {
+        "rank": "🏅",
+        "name": "Pasko Style Demo",
+        "url": "#",
+        "value": "2.94M",
+        "extra": "互动 48.5K · NSR 0.86",
+        "gold": false
+      },
+      {
+        "rank": "🏅",
+        "name": "Festive Look Demo",
+        "url": "#",
+        "value": "2.90M",
+        "extra": "互动 40.2K · NSR 0.57",
+        "gold": false
+      },
+      {
+        "rank": "🏅",
+        "name": "Gift Guide Demo",
+        "url": "#",
+        "value": "2.23M",
+        "extra": "互动 46.5K · NSR 0.83",
+        "gold": false
+      },
+      {
+        "rank": "🏅",
+        "name": "Family Christmas POV Demo",
+        "url": "#",
+        "value": "1.47M",
+        "extra": "互动 192.7K · NSR 0.95",
+        "gold": false
+      }
+    ],
+    "insights": [
+      {
+        "title": "✅ 官方内容表现 / Official Content",
+        "titleColor": "#047857",
+        "bg": "rgba(16,185,129,.08)",
+        "border": "rgba(16,185,129,.2)",
+        "items": [
+          "官方 18 条视频贡献 85.6% 曝光",
+          "Gift Guide Hero Demo 与 Holiday Story Demo 为演示榜单前两名",
+          "礼品推荐短视频互动较好（演示假设）",
+          "叙事重点：圣诞送礼、家庭团聚与节日优惠（示例）"
+        ]
+      },
+      {
+        "title": "🔥 Creator / UGC 表现 / Creator & UGC",
+        "titleColor": "#c2410c",
+        "bg": "rgba(234,88,12,.08)",
+        "border": "rgba(234,88,12,.2)",
+        "items": [
+          "KOL/UGC 97 条视频形成扩散网络",
+          "各区域创作者内容带来示例曝光（具体区域数据待接入）",
+          "KOL Creator A (Demo) 单条 1.47M 曝光 + 192.7K 互动，NSR 0.95",
+          "Unboxing / 规格解析 / 配件讨论最容易起量"
+        ]
+      },
+      {
+        "title": "💡 关键洞察 / Key Insights",
+        "titleColor": "#6d28d9",
+        "bg": "rgba(124,58,237,.08)",
+        "border": "rgba(124,58,237,.2)",
+        "items": [
+          "总曝光 60.0M，互动 5.86M，NSR 0.85",
+          "活动启动后发布密度增加（演示假设）",
+          "门店账号 + KOL 形成 O2O 扩散网络",
+          "建议：围绕送礼灵感、家庭团聚与节日优惠测试内容（示例）"
+        ]
+      }
+    ]
+  },
+  paidComments: {
+    "window": "Data window / 时间窗: Comment sample through 2026-12-01 DEMO · Sheet LkTOlT is a sampled/exported comment list, not a complete sentiment census.",
+    "stats": [
+      {
+        "label": "总评论数 / Total Comments",
+        "value": "1,909",
+        "color": "#be185d",
+        "bg": "rgba(236,72,153,.12)",
+        "border": "rgba(236,72,153,.25)",
+        "extra": null
+      },
+      {
+        "label": "正面率 / Positive Rate",
+        "value": "24.5%",
+        "color": "#047857",
+        "bg": "rgba(16,185,129,.12)",
+        "border": "rgba(16,185,129,.25)",
+        "extra": null
+      },
+      {
+        "label": "负面率 / Negative Rate",
+        "value": "8.2%",
+        "color": "#991b1b",
+        "bg": "rgba(239,68,68,.12)",
+        "border": "rgba(239,68,68,.25)",
+        "extra": null
+      },
+      {
+        "label": "总互动量 / Total Engagement",
+        "value": "6.8K",
+        "color": "#6d28d9",
+        "bg": "rgba(124,58,237,.12)",
+        "border": "rgba(124,58,237,.25)",
+        "extra": "点赞 4.9K + 回复 1.9K"
+      }
+    ],
+    "audienceTable": [
+      {
+        "name": "Family Gift Buyers / 家庭送礼人群",
+        "comments": "520",
+        "likes": "410",
+        "avgLikes": "0.79",
+        "avgHighlight": true
+      },
+      {
+        "name": "RMKT_Christmas Demo Fans & RMKT",
+        "comments": "380",
+        "likes": "320",
+        "avgLikes": "0.84",
+        "avgHighlight": true
+      },
+      {
+        "name": "Broad（泛人群）",
+        "comments": "280",
+        "likes": "90",
+        "avgLikes": "0.32",
+        "avgHighlight": false
+      },
+      {
+        "name": "Holiday Gift Shoppers / 节日送礼人群",
+        "comments": "250",
+        "likes": "180",
+        "avgLikes": "0.72",
+        "avgHighlight": true
+      },
+      {
+        "name": "Seasonal Shoppers / 节日购物人群",
+        "comments": "180",
+        "likes": "120",
+        "avgLikes": "0.67",
+        "avgHighlight": false
+      },
+      {
+        "name": "High-Intent Shoppers / 高意向购物人群",
+        "comments": "120",
+        "likes": "280",
+        "avgLikes": "2.33",
+        "avgHighlight": true
+      }
+    ],
+    "materialsTable": [
+      {
+        "material": "🥇 Holiday Family Story Demo",
+        "comments": "420",
+        "likes": "380",
+        "likesHighlight": true
+      },
+      {
+        "material": "🥈 Christmas Campaign Film Demo",
+        "comments": "380",
+        "likes": "320",
+        "likesHighlight": false
+      },
+      {
+        "material": "🥉 Christmas Buzz Videos Demo",
+        "comments": "210",
+        "likes": "80",
+        "likesHighlight": false
+      },
+      {
+        "material": "4. Holiday Gift Visual Demo",
+        "comments": "150",
+        "likes": "40",
+        "likesHighlight": false
+      },
+      {
+        "material": "5. KOL - Creator A (Demo)",
+        "comments": "130",
+        "likes": "190",
+        "likesHighlight": true
+      }
+    ],
+    "insights": [
+      {
+        "title": "✅ 正面评论特征 / Positive Feedback",
+        "titleColor": "#047857",
+        "bg": "rgba(16,185,129,.08)",
+        "border": "rgba(16,185,129,.2)",
+        "items": [
+          "正面率 24.5%，较上期继续提升",
+          "高频词：Pasko、regalo、sulit、pamilya",
+          "Holiday Story Demo 雨中场景引发大量共鸣",
+          "家庭与送礼人群互动较活跃（演示假设）"
+        ]
+      },
+      {
+        "title": "⚠️ 负面/风险评论 / Negative Feedback",
+        "titleColor": "#991b1b",
+        "bg": "rgba(239,68,68,.08)",
+        "border": "rgba(239,68,68,.2)",
+        "items": [
+          "<b>示例风险：促销规则说明</b>需清晰，避免用户误解优惠条件",
+          "用户可能关注折扣力度与礼品价值（演示假设）",
+          "需监测促销说明和产品信息反馈，不将示例内容当成真实评论",
+          "负面率 8.2%，需关注芯片和价格话题"
+        ]
+      },
+      {
+        "title": "💡 关键洞察 / Key Insights",
+        "titleColor": "#6d28d9",
+        "bg": "rgba(124,58,237,.08)",
+        "border": "rgba(124,58,237,.2)",
+        "items": [
+          "高意向购物人群均赞最高（示例）（2.33），精准人群互动质量最好",
+          "家庭送礼人群评论量最大（示例）（520 条），是核心互动人群",
+          "泛人群评论多但互动质量低（示例）（均赞 0.32）",
+          "本页评论及情绪指标均为虚构演示数据，待接入圣诞活动完整数据后替换。"
+        ]
+      }
+    ]
+  }
+};
+// ============================================================
+// RENDER FUNCTION / 渲染函数
+// ============================================================
+function render() {
+  // --- Header subtitle ---
+  document.getElementById('headerSub').textContent =
+    'Christmas Campaign · Google Trends + TikTok + Meta + Spend Progress + Video/KOL Insights · Updated ' + D.updatedDate;
+
+  // --- Alert banner ---
+  document.getElementById('alertBannerText').textContent = D.alertBanner;
+  document.querySelector('.alert-banner > span:first-child').textContent = '🎄';
+
+  // --- Hero ---
+  document.getElementById('heroDesc').textContent = D.hero.desc;
+  document.getElementById('heroStats').innerHTML = D.hero.stats.map(s =>
+    '<div class="hero-stat"><div class="hero-stat-label">' + s.label + '</div><div class="hero-stat-value">' + s.value + '</div></div>'
+  ).join('');
+
+  // --- KPI cards ---
+  document.getElementById('kpiGrid').innerHTML = D.kpis.map(k => {
+    let style = '';
+    if (k.borderLeft) style += 'border-left:4px solid ' + k.borderLeft + ';';
+    let valueStyle = k.valueColor ? 'color:' + k.valueColor + ';' : '';
+    let trendHtml = k.trend ? ' <span class="trend-arrow ' + k.trendClass + '">' + k.trend + '</span>' : '';
+    return '<div class="card kpi"' + (style ? ' style="' + style + '"' : '') + '>' +
+      '<div class="label">' + k.label + ' <span class="status-dot ' + k.statusDot + '"></span></div>' +
+      '<div class="value" style="' + valueStyle + '">' + k.value + trendHtml + '</div>' +
+      '<div class="sub">' + k.sub + '</div></div>';
+  }).join('');
+
+  // --- Overview table ---
+  document.getElementById('overviewTbody').innerHTML = D.overview.map(r => {
+    const tagClass = 'status-tag status-tag-' + r.status;
+    return '<tr><td><span class="' + tagClass + '">●</span></td><td>' + r.metric + '</td><td>' + r.current + '</td><td>' + r.target + '</td><td>' + r.date + '</td></tr>';
+  }).join('');
+
+  // --- Top Videos Leaderboard ---
+  document.getElementById('topVideosContainer').innerHTML = D.topVideos.map(v => {
+    const cls = v.gold ? 'leaderboard-card gold' : 'leaderboard-card';
+    return '<div class="' + cls + '"><div class="leaderboard-rank">' + v.rank + '</div>' +
+      '<div class="leaderboard-name"><a href="' + v.url + '" target="_blank">' + v.name + '</a></div>' +
+      '<div class="leaderboard-value">' + v.value + '</div></div>';
+  }).join('');
+
+  // --- KOL Videos Leaderboard ---
+  document.getElementById('kolVideosContainer').innerHTML = D.kolVideos.map(v => {
+    const cls = v.gold ? 'leaderboard-card gold' : 'leaderboard-card';
+    const nameHtml = v.pending
+      ? '<div class="leaderboard-name">' + v.name + '</div>'
+      : '<div class="leaderboard-name"><a href="' + v.url + '" target="_blank">' + v.name + '</a></div>';
+    const valueStyle = v.pending ? ' style="color:#94a3b8;font-size:14px;"' : '';
+    return '<div class="' + cls + '"><div class="leaderboard-rank">' + v.rank + '</div>' +
+      nameHtml + '<div class="leaderboard-value"' + valueStyle + '>' + v.value + '</div></div>';
+  }).join('');
+
+  // --- Google SOV notes ---
+  document.getElementById('googleBrandNote').textContent = D.googleSov.brandNote;
+  document.getElementById('googleProductNote').textContent = D.googleSov.productNote;
+
+  // --- Competitor comparison ---
+  document.getElementById('competitorCompareNote').textContent = D.competitorCompare.note;
+  document.getElementById('competitorCompareInsight').textContent = D.competitorCompare.insight;
+
+  // --- TikTok SOV note ---
+  document.getElementById('ttSovNote').textContent = D.ttSov.note;
+
+  // --- Consideration note ---
+  document.getElementById('considerationNote').textContent = D.consideration.note;
+
+  // --- Audience platform metrics ---
+  document.getElementById('platformMetrics').innerHTML = D.audience.platformMetrics.map(m =>
+    '<div style="background:linear-gradient(135deg,' + m.bg + ',' + m.bg.replace('.12', '.05') + ');border:1px solid ' + m.border + ';border-radius:12px;padding:14px;text-align:center;">' +
+    '<div style="font-size:11px;color:' + m.color + ';font-weight:700;margin-bottom:4px;">' + m.label + '</div>' +
+    '<div style="font-size:22px;font-weight:900;color:' + m.color + ';">' + m.value + '</div></div>'
+  ).join('');
+
+  // --- TikTok audience table ---
+  document.getElementById('ttAudienceTbody').innerHTML = D.audience.ttAudience.map(r =>
+    '<tr><td>' + r.name + '</td><td>' + r.cost + '</td><td>' + r.cpm + '</td><td>' + r.cpe + '</td><td>' + r.vtr + '</td></tr>'
+  ).join('');
+
+  // --- FB&IG audience table ---
+  document.getElementById('fbigAudienceTbody').innerHTML = D.audience.fbigAudience.map(r =>
+    '<tr><td>' + r.name + '</td><td>' + r.cost + '</td><td>' + r.cpm + '</td><td>' + r.cpe + '</td><td>' + r.vtr + '</td></tr>'
+  ).join('');
+
+  // --- Keywords ---
+  document.getElementById('keywordWindow').textContent = D.keywords.window;
+
+  document.getElementById('keywordStats').innerHTML = D.keywords.stats.map(s =>
+    '<div style="background:linear-gradient(135deg,' + s.bg + ',' + s.bg.replace('.12', '.05') + ');border:1px solid ' + s.border + ';border-radius:12px;padding:14px;text-align:center;">' +
+    '<div style="font-size:11px;color:' + s.color + ';font-weight:700;margin-bottom:4px;">' + s.label + '</div>' +
+    '<div style="font-size:24px;font-weight:900;color:' + s.color + ';">' + s.value + '</div></div>'
+  ).join('');
+
+  document.getElementById('keywordBreakdown').innerHTML = D.keywords.breakdown.map(b =>
+    '<div style="background:linear-gradient(135deg,' + b.bg + ',' + b.bg.replace('.1', '.04') + ');border:1px solid ' + b.border + ';border-radius:12px;padding:14px;text-align:center;">' +
+    '<div style="font-size:11px;color:' + b.color + ';font-weight:700;margin-bottom:4px;">' + b.label + '</div>' +
+    '<div style="font-size:20px;font-weight:900;color:' + b.color + ';">' + b.value + '</div></div>'
+  ).join('');
+
+  document.getElementById('keywordTopVideos').innerHTML = D.keywords.topVideos.map(v => {
+    const cls = v.gold ? 'leaderboard-card gold' : 'leaderboard-card';
+    return '<div class="' + cls + '"><div class="leaderboard-rank">' + v.rank + '</div>' +
+      '<div class="leaderboard-name"><a href="' + v.url + '" target="_blank">' + v.name + '</a></div>' +
+      '<div class="leaderboard-value">' + v.value + '</div>' +
+      '<div style="font-size:11px;color:#475569;margin-top:4px;">' + v.extra + '</div></div>';
+  }).join('');
+
+  document.getElementById('keywordInsights').innerHTML = D.keywords.insights.map(ins =>
+    '<div style="background:linear-gradient(135deg,' + ins.bg + ',' + ins.bg.replace('.08', '.03') + ');border:1px solid ' + ins.border + ';border-radius:14px;padding:16px;">' +
+    '<div style="font-size:13px;font-weight:800;color:' + ins.titleColor + ';margin-bottom:8px;">' + ins.title + '</div>' +
+    '<ul style="margin:0;padding-left:18px;font-size:12px;color:#334155;line-height:1.8;">' +
+    ins.items.map(i => '<li>' + i + '</li>').join('') + '</ul></div>'
+  ).join('');
+
+  // --- Paid Comments ---
+  document.getElementById('paidCommentWindow').textContent = D.paidComments.window;
+
+  document.getElementById('paidCommentStats').innerHTML = D.paidComments.stats.map(s =>
+    '<div style="background:linear-gradient(135deg,' + s.bg + ',' + s.bg.replace('.12', '.05') + ');border:1px solid ' + s.border + ';border-radius:12px;padding:14px;text-align:center;">' +
+    '<div style="font-size:11px;color:' + s.color + ';font-weight:700;margin-bottom:4px;">' + s.label + '</div>' +
+    '<div style="font-size:24px;font-weight:900;color:' + s.color + ';">' + s.value + '</div>' +
+    (s.extra ? '<div style="font-size:10px;color:' + s.color + ';margin-top:2px;">' + s.extra + '</div>' : '') + '</div>'
+  ).join('');
+
+  document.getElementById('paidCommentAudienceTbody').innerHTML = D.paidComments.audienceTable.map(r => {
+    const avgStyle = r.avgHighlight ? ' style="color:#059669;font-weight:700;"' : '';
+    return '<tr><td>' + r.name + '</td><td>' + r.comments + '</td><td>' + r.likes + '</td><td' + avgStyle + '>' + r.avgLikes + '</td></tr>';
+  }).join('');
+
+  document.getElementById('paidCommentMaterialsTbody').innerHTML = D.paidComments.materialsTable.map(r => {
+    const likesStyle = r.likesHighlight ? ' style="color:#059669;font-weight:700;"' : '';
+    return '<tr><td>' + r.material + '</td><td>' + r.comments + '</td><td' + likesStyle + '>' + r.likes + '</td></tr>';
+  }).join('');
+
+  document.getElementById('paidCommentInsights').innerHTML = D.paidComments.insights.map(ins =>
+    '<div style="background:linear-gradient(135deg,' + ins.bg + ',' + ins.bg.replace('.08', '.03') + ');border:1px solid ' + ins.border + ';border-radius:14px;padding:16px;">' +
+    '<div style="font-size:13px;font-weight:800;color:' + ins.titleColor + ';margin-bottom:8px;">' + ins.title + '</div>' +
+    '<ul style="margin:0;padding-left:18px;font-size:12px;color:#334155;line-height:1.8;">' +
+    ins.items.map(i => '<li>' + i + '</li>').join('') + '</ul></div>'
+  ).join('');
+
+  // ============================================================
+  // CHARTS
+  // ============================================================
+
+  // Google Brand SOV
+  new Chart(document.getElementById('googleBrandChart'),{type:'line',data:{labels:D.googleSov.labels,datasets:[{label:'Brand SOV / 品牌 SOV',data:D.googleSov.brand,borderColor:'#2563eb',backgroundColor:'rgba(37,99,235,.1)',fill:true,tension:.3,pointRadius:5,pointBackgroundColor:'#2563eb'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#475569'}}},scales:{x:{ticks:{color:'#64748b'},grid:{color:'#eef2f7'}},y:{ticks:{color:'#64748b',callback:v=>v+'%'},grid:{color:'#eef2f7'},beginAtZero:true,title:{display:true,text:'Brand SOV %'}}}}});
+
+  // Google Product SOV
+  new Chart(document.getElementById('googleProductChart'),{type:'line',data:{labels:D.googleSov.labels,datasets:[{label:'Product SOV / 产品 SOV',data:D.googleSov.product,borderColor:'#059669',backgroundColor:'rgba(5,150,105,.1)',fill:true,tension:.3,pointRadius:5,pointBackgroundColor:'#059669'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#475569'}}},scales:{x:{ticks:{color:'#64748b'},grid:{color:'#eef2f7'}},y:{ticks:{color:'#64748b',callback:v=>v+'%'},grid:{color:'#eef2f7'},beginAtZero:true,title:{display:true,text:'Product SOV %'}}}}});
+
+  // Product SOV Competitor Comparison
+  new Chart(document.getElementById('productSovCompareChart'),{type:'line',data:{labels:D.competitorCompare.chartLabels,datasets:D.competitorCompare.datasets.map(ds => ({
+    label: ds.label, data: ds.data, borderColor: ds.borderColor, backgroundColor: ds.bg,
+    fill: ds.fill, tension: .3, pointRadius: ds.pointRadius, pointBackgroundColor: ds.borderColor,
+    borderWidth: ds.width || undefined, borderDash: ds.dash || undefined
+  }))},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#475569',font:{size:11}}}},scales:{x:{ticks:{color:'#64748b'},grid:{color:'#eef2f7'}},y:{ticks:{color:'#64748b',callback:v=>v+'%'},grid:{color:'#eef2f7'},beginAtZero:true,title:{display:true,text:'Product SOV %'}}}}});
+
+  // TikTok SOV
+  new Chart(document.getElementById('ttSovChart'),{type:'line',data:{labels:D.ttSov.labels,datasets:[{label:'TT VV SOV',data:D.ttSov.vvData,borderColor:'#7c3aed',backgroundColor:'rgba(124,58,237,.1)',fill:true,tension:.3,pointRadius:5,pointBackgroundColor:'#7c3aed',yAxisID:'y',spanGaps:true},{label:'TT Search SOV',data:D.ttSov.searchData,borderColor:'#ea580c',backgroundColor:'rgba(234,88,12,.1)',fill:true,tension:.3,pointRadius:5,pointBackgroundColor:'#ea580c',yAxisID:'y1'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#475569'}}},scales:{x:{ticks:{color:'#64748b'},grid:{color:'#eef2f7'}},y:{type:'linear',position:'left',ticks:{color:'#7c3aed',callback:v=>v+'%'},grid:{color:'#eef2f7'},beginAtZero:true,title:{display:true,text:'VV SOV %',color:'#7c3aed'}},y1:{type:'linear',position:'right',ticks:{color:'#ea580c',callback:v=>v+'%'},grid:{drawOnChartArea:false},beginAtZero:true,title:{display:true,text:'Search SOV %',color:'#ea580c'}}}}});
+
+  // Consideration Trend
+  new Chart(document.getElementById('considerationChart'),{type:'line',data:{labels:D.consideration.labels,datasets:[{label:'Brand / 本品牌',data:D.consideration.brandData,borderColor:'#059669',backgroundColor:'rgba(5,150,105,.12)',fill:true,tension:.35,pointRadius:3,pointBackgroundColor:'#059669'},{label:'Top 5 行业均值 / Top 5 Industry Avg',data:D.consideration.industryData,borderColor:'#94a3b8',backgroundColor:'rgba(148,163,184,.08)',fill:false,tension:.35,pointRadius:2,borderDash:[6,4]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#475569'}}},scales:{x:{ticks:{color:'#64748b',maxRotation:45},grid:{color:'#eef2f7'}},y:{ticks:{color:'#64748b',callback:v=>Math.round(v/10000)+'万 / 10K'},grid:{color:'#eef2f7'},beginAtZero:false,title:{display:true,text:'Consideration',color:'#059669'}}}}});
+
+  // Spend Chart
+  new Chart(document.getElementById('spendChart'),{type:'bar',data:{labels:D.spend.labels,datasets:[{label:'Daily Spend / 日消耗金额',data:D.spend.dailySpend,backgroundColor:'rgba(251,191,36,.6)',borderColor:'#f59e0b',borderWidth:1,yAxisID:'y1',order:2},{label:'Spend Progress / 消耗进度',data:D.spend.spendProgress,type:'line',borderColor:'#f59e0b',backgroundColor:'transparent',pointRadius:4,pointBackgroundColor:'#f59e0b',tension:.3,yAxisID:'y',order:1},{label:'Exposure Progress / 曝光完成进度',data:D.spend.exposureProgress,type:'line',borderColor:'#0f766e',backgroundColor:'transparent',pointRadius:4,pointBackgroundColor:'#0f766e',tension:.3,yAxisID:'y',order:1}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#475569'}}},scales:{x:{ticks:{color:'#64748b'},grid:{color:'#eef2f7'}},y:{type:'linear',position:'left',ticks:{color:'#f59e0b',callback:v=>v+'%'},grid:{color:'#eef2f7'},beginAtZero:true,title:{display:true,text:'Progress % / 进度 %',color:'#f59e0b'}},y1:{type:'linear',position:'right',ticks:{color:'#fbbf24',callback:v=>'$'+v},grid:{drawOnChartArea:false},beginAtZero:true,title:{display:true,text:'Spend $ / 消耗 $',color:'#fbbf24'}}}}});
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  render();
+  const flakes=['❄','✦','❅'];
+  for(let i=0;i<24;i++){const f=document.createElement('span');f.className='snowflake';f.textContent=flakes[i%flakes.length];f.style.left=(Math.random()*100)+'vw';f.style.animationDuration=(9+Math.random()*13)+'s';f.style.animationDelay=(-Math.random()*18)+'s';f.style.fontSize=(10+Math.random()*13)+'px';document.body.appendChild(f);}
+});
+</script>
+</body>
+</html>
