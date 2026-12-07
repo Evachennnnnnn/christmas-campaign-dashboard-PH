@@ -76,12 +76,6 @@ body::before { content:""; position:fixed; inset:0; pointer-events:none; backgro
   .alert-banner { font-size:11px; padding:10px 12px; }
   .note { font-size:10px; }
   .badge { font-size:10px; padding:3px 8px; }
-  /* 竞品对比区移动端 */
-  .competitor-compare-grid { grid-template-columns:1fr !important; }
-  .competitor-compare .chart { height:220px; }
-  .competitor-compare .table { font-size:10px; white-space:nowrap; }
-  .competitor-compare .table th,
-  .competitor-compare .table td { padding:6px 4px; }
   /* 关键词/评论洞察卡片 */
   div[style*="grid-template-columns:repeat(auto-fit,minmax(280px"] { grid-template-columns:1fr !important; }
   div[style*="grid-template-columns:repeat(auto-fit,minmax(200px"] { grid-template-columns:1fr 1fr !important; }
@@ -146,7 +140,6 @@ body::before { background:radial-gradient(circle at 18% 12%,rgba(180,35,53,.08),
 <div class="header">
   <h1>🇵🇭 🎄 菲律宾圣诞节营销看板 / PH Christmas Campaign Dashboard 🎁</h1>
   <p id="headerSub"></p>
-  <span class="demo-ribbon">DEMO DATA · 演示假数据，非真实投放表现</span>
 </div>
 <div class="container">
   <div class="alert-banner">
@@ -321,7 +314,7 @@ const D = {
       {"label": "视频观看 / Video Views (TT)", "value": "36.8M"},
       {"label": "互动量 / Engagement", "value": "3.94M"},
       {"label": "Consideration 总量 / Total", "value": "2.39M"},
-      {"label": "GEO 可见度排名 / AI Visibility Rank", "value": "—"}
+      {"label": "GEO 可见度排名 / AI Visibility Rank", "value": "#4"}
     ]
   },
   kpis: [
@@ -391,7 +384,7 @@ const D = {
     {"status": "yellow", "metric": "🎯 总观看 / Total Views (TT)", "current": "36.8M", "target": "42M", "date": "12/4 (TT data)"},
     {"status": "yellow", "metric": "🎯 互动量 / Engagement", "current": "3.94M", "target": "3M", "date": "12/4 (TT data)"},
     {"status": "red", "metric": "🎯 总点击 / Total Clicks", "current": "—", "target": "450K", "date": "待接入 / Pending"},
-    {"status": "red", "metric": "🎯 GEO 可见度排名 / AI Visibility Rank", "current": "—", "target": "Top 5", "date": "待接入 / Pending"},
+    {"status": "green", "metric": "🎯 GEO 可见度排名 / AI Visibility Rank", "current": "#4", "target": "Top 5", "date": "12/7"},
     {"status": "yellow", "metric": "🎯 Consideration 总量", "current": "2.39M", "target": "3M", "date": "12/5"},
     {"status": "yellow", "metric": "TikTok VV SOV", "current": "13.54%", "target": "—", "date": "12/4"},
     {"status": "yellow", "metric": "TikTok Search SOV", "current": "10.81%", "target": "—", "date": "12/4"},
@@ -409,29 +402,6 @@ const D = {
     {"rank": "🥇", "name": "TikTok · Yassy", "url": "https://www.tiktok.com/@yassyvibes/video/7715274237522578696", "value": "257.9K", "gold": true},
     {"rank": "🥈", "name": "TikTok · Abel Barrientos", "url": "https://www.tiktok.com/@abelbarrientos/video/7714272829281209620?_r=1&_t=ZS-9BrSeVWmphh", "value": "112.7K", "gold": false}
   ],
-  googleSov: {
-    "labels": ["12/1", "12/2", "12/3", "12/4", "12/5", "12/6"],
-    "brand": [null, null, null, null, null, null],
-    "product": [null, null, null, null, null, null],
-    "brandNote": "Brand SOV: 12月数据待更新 / Dec data pending",
-    "productNote": "Product SOV: 12月数据待更新 / Dec data pending"
-  },
-  competitorCompare: {
-    "note": "圣诞活动关键词竞品对比 · 12月 Google SOV 数据待更新 / Christmas campaign query comparison · Dec Google SOV data pending",
-    "trendLink": "",
-    "dailyLinks": [],
-    "chartLabels": ["12/1", "12/2", "12/3", "12/4", "12/5", "12/6"],
-    "datasets": [
-      {"label": "CAMON Slim 5G", "data": [null, null, null, null, null, null], "borderColor": "#059669", "bg": "rgba(5,150,105,.15)", "fill": true, "dash": null, "width": 3, "pointRadius": 5},
-      {"label": "Competitor A", "data": [], "borderColor": "#7c3aed", "bg": "rgba(124,58,237,.05)", "fill": false, "dash": [4, 2], "width": null, "pointRadius": 3},
-      {"label": "Competitor B", "data": [], "borderColor": "#2563eb", "bg": "rgba(37,99,235,.05)", "fill": false, "dash": [4, 2], "width": null, "pointRadius": 3},
-      {"label": "Competitor C", "data": [], "borderColor": "#ea580c", "bg": "rgba(234,88,12,.05)", "fill": false, "dash": [4, 2], "width": null, "pointRadius": 3}
-    ],
-    "table": [
-      {"product": "CAMON Slim 5G", "brand": "CAMON Slim 5G", "brandBold": true, "brandColor": "#059669", "sov": "—", "sovColor": "#64748b", "sovBold": false, "sovSize": null, "trend": "—", "trendClass": "trend-flat", "highlight": true}
-    ],
-    "insight": "💡 12月 Google SOV 数据尚未更新，竞品对比待数据到位后刷新。/ Dec Google SOV data not yet available; competitor comparison pending data update."
-  },
   ttSov: {
     "labels": ["12/1", "12/2", "12/3", "12/4", "12/5", "12/6"],
     "vvData": [null, 10.56, 8.44, 13.54, null, null],
@@ -837,9 +807,7 @@ function render() {
       nameHtml + '<div class="leaderboard-value"' + valueStyle + '>' + v.value + '</div></div>';
   }).join('');
 
-  // --- Google SOV notes ---
 
-  // --- Competitor comparison ---
 
   // --- TikTok SOV note ---
 
