@@ -292,154 +292,511 @@ body::before { background:radial-gradient(circle at 18% 12%,rgba(180,35,53,.08),
 // DATA CONFIGURATION / 数据配置
 // ============================================================
 const D = {
-  updatedDate: '2026-12-07',
-  dataAsOf: '12/6',
-  alertBanner: '🎄 圣诞活动数据更新（12/1-12/6）| 总消耗 $5,757 / $30,000 (19.2%) · 全网曝光 53.3M / 100M · 总点击 200.2K / 450K (44.5%) · TT VV SOV 13.5% · Consideration 2.39M。 / Christmas campaign data updated (12/1-12/6).',
-  hero: {
-    "desc": "圣诞活动目标：全网曝光 100M · 总观看 42M · 互动 3M · 总点击 450K · GEO Top 5 · Consideration 3M。数据截至 12/6，总点击 200.2K（44.5%）。 / Campaign targets: 100M impressions · 42M views · 3M engagement · 450K clicks · GEO Top 5 · Consideration 3M. Data as of 12/6.",
+  "updatedDate": "2026-12-14",
+  "dataAsOf": "12/13",
+  "alertBanner": "🎄 圣诞活动数据更新（12/1-12/13）| 总消耗 $18,408 / $30,000 (61.36%) · 全网曝光 163.3M / 100M · TT VV SOV 11.12% · Consideration 3.0M。全网曝光已超目标 163%！ / Christmas campaign update (12/13). Total impressions 163.3M exceeded 100M target!",
+  "hero": {
+    "desc": "圣诞活动目标：全网曝光 100M · 总观看 42M · 互动 3M · 总点击 450K · GEO Top 5 · Consideration 3M。数据截至 12/13，全网曝光 163.3M（已超目标！），消耗 61.36%。 / Campaign targets: 100M impressions · 42M views · 3M engagement · 450K clicks · GEO Top 5 · Consideration 3M. Data as of 12/13.",
     "stats": [
-      {"label": "全网总曝光 / Total Impressions", "value": "53.3M"},
-      {"label": "视频观看 / Video Views (TT)", "value": "36.8M"},
-      {"label": "互动量 / Engagement", "value": "3.94M"},
-      {"label": "Consideration 总量 / Total", "value": "2.39M"},
-      {"label": "GEO 可见度 / AI Visibility", "value": "44%"}
+      {
+        "label": "全网总曝光 / Total Impressions",
+        "value": "163.3M"
+      },
+      {
+        "label": "视频观看 / Video Views (TT)",
+        "value": "119.8M"
+      },
+      {
+        "label": "互动量 / Engagement",
+        "value": "11.9M"
+      },
+      {
+        "label": "Consideration 总量 / Total",
+        "value": "3.0M"
+      },
+      {
+        "label": "GEO 可见度 / AI Visibility",
+        "value": "44%"
+      }
     ]
   },
-  kpis: [
+  "kpis": [
     {
       "label": "TikTok Video View SOV",
       "statusDot": "status-yellow",
-      "value": "13.54%",
-      "trend": "↑",
-      "trendClass": "trend-up",
-      "sub": "As of / 截至 12/4",
+      "value": "11.12%",
+      "trend": "↓",
+      "trendClass": "trend-down",
+      "sub": "As of / 截至 12/11",
       "borderLeft": null,
       "valueColor": null
     },
     {
       "label": "TikTok Search SOV",
       "statusDot": "status-yellow",
-      "value": "10.81%",
+      "value": "10.87%",
       "trend": "↑",
       "trendClass": "trend-up",
-      "sub": "As of / 截至 12/4",
+      "sub": "As of / 截至 12/11",
       "borderLeft": null,
       "valueColor": null
     },
     {
       "label": "TikTok曝光量 / TikTok Impressions",
-      "statusDot": "status-yellow",
-      "value": "36.8M",
+      "statusDot": "status-green",
+      "value": "119.8M",
       "trend": "↑",
       "trendClass": "trend-up",
-      "sub": "Progress / 进度 86.6% · As of / 截至 12/4",
+      "sub": "Progress / 进度 281.8% · As of / 截至 12/11",
       "borderLeft": "#3b82f6",
       "valueColor": "#3b82f6"
     },
     {
       "label": "Meta曝光量 / Meta Impressions",
       "statusDot": "status-green",
-      "value": "13.1M",
+      "value": "35.3M",
       "trend": "↑",
       "trendClass": "trend-up",
-      "sub": "As of / 截至 12/6",
+      "sub": "As of / 截至 12/13",
       "borderLeft": "#ef4444",
       "valueColor": "#ef4444"
     },
     {
       "label": "YouTube曝光量 / YouTube Impressions",
       "statusDot": "status-green",
-      "value": "3.4M",
+      "value": "8.2M",
       "trend": "↑",
       "trendClass": "trend-up",
-      "sub": "As of / 截至 12/6",
+      "sub": "As of / 截至 12/13",
       "borderLeft": "#f59e0b",
       "valueColor": "#f59e0b"
     },
     {
       "label": "互动量 / Engagement",
-      "statusDot": "status-yellow",
-      "value": "3.94M",
+      "statusDot": "status-green",
+      "value": "11.9M",
       "trend": "↑",
       "trendClass": "trend-up",
-      "sub": "Industry share / 行业占比：11.16% · Rank / 排名 #3 · As of / 截至 12/4",
+      "sub": "Industry share / 行业占比：9.07% · Rank / 排名 #5 · As of / 截至 12/11",
       "borderLeft": "#ec4899",
       "valueColor": "#ec4899"
     }
   ],
-  overview: [
-    {"status": "green", "metric": "🎯 全网总曝光 / Total Impressions", "current": "53.3M", "target": "100M", "date": "12/6"},
-    {"status": "yellow", "metric": "🎯 总观看 / Total Views (TT)", "current": "36.8M", "target": "42M", "date": "12/4 (TT data)"},
-    {"status": "yellow", "metric": "🎯 互动量 / Engagement", "current": "3.94M", "target": "3M", "date": "12/4 (TT data)"},
-    {"status": "yellow", "metric": "🎯 总点击 / Total Clicks", "current": "200.2K", "target": "450K", "date": "12/6"},
-    {"status": "green", "metric": "🎯 GEO 可见度 / AI Visibility", "current": "44%", "target": "Top 5", "date": "W10 (11/25)"},
-    {"status": "yellow", "metric": "🎯 Consideration 总量", "current": "2.39M", "target": "3M", "date": "12/5"},
-    {"status": "yellow", "metric": "TikTok VV SOV", "current": "13.54%", "target": "—", "date": "12/4"},
-    {"status": "yellow", "metric": "TikTok Search SOV", "current": "10.81%", "target": "—", "date": "12/4"},
-    {"status": "yellow", "metric": "TikTok 曝光 / Impressions", "current": "36.8M", "target": "—", "date": "12/4"},
-    {"status": "green", "metric": "Meta 曝光 / Impressions", "current": "13.1M", "target": "—", "date": "12/6"},
-    {"status": "yellow", "metric": "消耗进度 / Spend Progress", "current": "19.19%", "target": "—", "date": "12/6"},
-    {"status": "yellow", "metric": "曝光完成进度 / Exposure Progress", "current": "53.28%", "target": "—", "date": "12/6"}
+  "overview": [
+    {
+      "status": "green",
+      "metric": "🎯 全网总曝光 / Total Impressions",
+      "current": "163.3M",
+      "target": "100M",
+      "date": "12/13"
+    },
+    {
+      "status": "green",
+      "metric": "🎯 总观看 / Total Views (TT)",
+      "current": "119.8M",
+      "target": "42M",
+      "date": "12/11 (TT data)"
+    },
+    {
+      "status": "green",
+      "metric": "🎯 互动量 / Engagement",
+      "current": "11.9M",
+      "target": "3M",
+      "date": "12/11 (TT data)"
+    },
+    {
+      "status": "yellow",
+      "metric": "🎯 总点击 / Total Clicks",
+      "current": "200.2K",
+      "target": "450K",
+      "date": "12/6 (pending update)"
+    },
+    {
+      "status": "green",
+      "metric": "🎯 GEO 可见度 / AI Visibility",
+      "current": "44%",
+      "target": "Top 5",
+      "date": "W10 (11/25)"
+    },
+    {
+      "status": "green",
+      "metric": "🎯 Consideration 总量",
+      "current": "3.0M",
+      "target": "3M",
+      "date": "12/10"
+    },
+    {
+      "status": "yellow",
+      "metric": "TikTok VV SOV",
+      "current": "11.12%",
+      "target": "—",
+      "date": "12/11"
+    },
+    {
+      "status": "yellow",
+      "metric": "TikTok Search SOV",
+      "current": "10.87%",
+      "target": "—",
+      "date": "12/11"
+    },
+    {
+      "status": "green",
+      "metric": "TikTok 曝光 / Impressions",
+      "current": "119.8M",
+      "target": "—",
+      "date": "12/11"
+    },
+    {
+      "status": "green",
+      "metric": "Meta 曝光 / Impressions",
+      "current": "35.3M",
+      "target": "—",
+      "date": "12/13"
+    },
+    {
+      "status": "yellow",
+      "metric": "消耗进度 / Spend Progress",
+      "current": "61.36%",
+      "target": "—",
+      "date": "12/13"
+    },
+    {
+      "status": "green",
+      "metric": "曝光完成进度 / Exposure Progress",
+      "current": "163.34%",
+      "target": "—",
+      "date": "12/13"
+    }
   ],
-  topVideos: [
-    {"rank": "🥇", "name": "megapad price drop", "url": "https://www.tiktok.com/@tecnomobilephilippines/video/7714287810303233288", "value": "3.4M", "gold": true},
-    {"rank": "🥈", "name": "B1G7 Chrismas sale policy", "url": "https://www.tiktok.com/@tecnomobilephilippines/video/7714576383439129863", "value": "2.8M", "gold": false},
-    {"rank": "🥉", "name": "unboxing santa series", "url": "https://www.tiktok.com/@tecnomobilephilippines/video/7714961914308168968", "value": "2.8M", "gold": false}
+  "topVideos": [
+    {
+      "rank": "🥇",
+      "name": "unboxing santa series",
+      "url": "https://www.tiktok.com/@tecnomobilephilippines/video/7714576383439129863",
+      "value": "4.4M",
+      "gold": true
+    },
+    {
+      "rank": "🥈",
+      "name": "B1G7 Chrismas sale policy",
+      "url": "https://www.tiktok.com/@tecnomobilephilippines/video/7714961914308168968",
+      "value": "4.4M",
+      "gold": false
+    },
+    {
+      "rank": "🥉",
+      "name": "megapad price drop",
+      "url": "https://www.tiktok.com/@tecnomobilephilippines/video/7714287810303233288",
+      "value": "4.3M",
+      "gold": false
+    }
   ],
-  kolVideos: [
-    {"rank": "🥇", "name": "TikTok · Yassy", "url": "https://www.tiktok.com/@yassyvibes/video/7715274237522578696", "value": "257.9K", "gold": true},
-    {"rank": "🥈", "name": "TikTok · Abel Barrientos", "url": "https://www.tiktok.com/@abelbarrientos/video/7714272829281209620?_r=1&_t=ZS-9BrSeVWmphh", "value": "112.7K", "gold": false}
+  "kolVideos": [
+    {
+      "rank": "🥇",
+      "name": "TikTok · Ychan Laurenz",
+      "url": "https://www.tiktok.com/@ychanlaurenz/video/7715279547612138760?_r=1&_t=ZS-9C2cJJPF3EP",
+      "value": "2.8M",
+      "gold": true
+    },
+    {
+      "rank": "🥈",
+      "name": "TikTok · IPHONATICS",
+      "url": "https://www.tiktok.com/@iphonatics/video/7715024662794702086?_r=1&_t=ZS-9C2YkqbVA6X",
+      "value": "1.7M",
+      "gold": false
+    },
+    {
+      "rank": "🥉",
+      "name": "TikTok · Yassy",
+      "url": "https://www.tiktok.com/@yassyvibes/video/7715274237522578696?_r=1&_t=ZS-9BwC3UQEibo",
+      "value": "850.5K",
+      "gold": false
+    }
   ],
-  geo: {
+  "geo": {
     "window": "Data as of W10 (2026-11-25) · Source: AnswerX GEO Weekly Report",
     "stats": [
-      {"label": "AI 可见度 / AI Visibility", "value": "44%", "color": "#176b45", "bg": "rgba(23,131,79,.12)", "border": "rgba(23,131,79,.25)"},
-      {"label": "行业排名 / Industry Rank", "value": "#4", "color": "#059669", "bg": "rgba(5,150,105,.12)", "border": "rgba(5,150,105,.25)"},
-      {"label": "官网引用率 / Citation Rate", "value": "4.08%", "color": "#6d28d9", "bg": "rgba(124,58,237,.12)", "border": "rgba(124,58,237,.25)"},
-      {"label": "引用排名 / Citation Rank", "value": "#5", "color": "#be185d", "bg": "rgba(236,72,153,.12)", "border": "rgba(236,72,153,.25)"}
+      {
+        "label": "AI 可见度 / AI Visibility",
+        "value": "44%",
+        "color": "#176b45",
+        "bg": "rgba(23,131,79,.12)",
+        "border": "rgba(23,131,79,.25)"
+      },
+      {
+        "label": "行业排名 / Industry Rank",
+        "value": "#4",
+        "color": "#059669",
+        "bg": "rgba(5,150,105,.12)",
+        "border": "rgba(5,150,105,.25)"
+      },
+      {
+        "label": "官网引用率 / Citation Rate",
+        "value": "4.08%",
+        "color": "#6d28d9",
+        "bg": "rgba(124,58,237,.12)",
+        "border": "rgba(124,58,237,.25)"
+      },
+      {
+        "label": "引用排名 / Citation Rank",
+        "value": "#5",
+        "color": "#be185d",
+        "bg": "rgba(236,72,153,.12)",
+        "border": "rgba(236,72,153,.25)"
+      }
     ],
     "ranking": [
-      {"rank": "#1", "brand": "Samsung", "visibility": "—", "highlight": false},
-      {"rank": "#2", "brand": "Apple", "visibility": "—", "highlight": false},
-      {"rank": "#3", "brand": "Google", "visibility": "44.08%", "highlight": false},
-      {"rank": "#4", "brand": "TECNO", "visibility": "44%", "highlight": true}
+      {
+        "rank": "#1",
+        "brand": "Samsung",
+        "visibility": "—",
+        "highlight": false
+      },
+      {
+        "rank": "#2",
+        "brand": "Apple",
+        "visibility": "—",
+        "highlight": false
+      },
+      {
+        "rank": "#3",
+        "brand": "Google",
+        "visibility": "44.08%",
+        "highlight": false
+      },
+      {
+        "rank": "#4",
+        "brand": "TECNO",
+        "visibility": "44%",
+        "highlight": true
+      }
     ],
     "progress": [
-      {"channel": "官网 Blog", "total": "42", "published": "42", "cited": "26"},
-      {"channel": "社媒内容", "total": "150", "published": "150", "cited": "46"},
-      {"channel": "YouTube 优化", "total": "7", "published": "7", "cited": "—"},
-      {"channel": "PR 通稿优化", "total": "5", "published": "5", "cited": "—"}
+      {
+        "channel": "官网 Blog",
+        "total": "42",
+        "published": "42",
+        "cited": "26"
+      },
+      {
+        "channel": "社媒内容",
+        "total": "150",
+        "published": "150",
+        "cited": "46"
+      },
+      {
+        "channel": "YouTube 优化",
+        "total": "7",
+        "published": "7",
+        "cited": "—"
+      },
+      {
+        "channel": "PR 通稿优化",
+        "total": "5",
+        "published": "5",
+        "cited": "—"
+      }
     ],
     "visibilityNote": "可见度 WoW +2.5%，距 #3 Google 仅差 0.08%。官网引用率 4.08%，tecno.com 为行业官网引用 #1。 / Visibility WoW +2.5%, only 0.08% behind #3 Google. Citation rate 4.08%, tecno.com ranks #1 in official site citations.",
     "insights": [
-      {"title": "✅ 可见度趋势 / Visibility Trend", "titleColor": "#176b45", "bg": "rgba(23,131,79,.08)", "border": "rgba(23,131,79,.2)", "items": ["W5→W10: 25% → 44%，连续 6 周增长", "W8 爆发性增长 +6%（Gemini 4 Hydrogen 模型切换 + Holiday 内容起量）", "W9-W10 稳定在 42%-44%，距 #3 Google 仅差 0.08%", "Holiday & Christmas 相关内容在 shopping season 获得良好引用"]},
-      {"title": "🔥 引用表现 / Citation Performance", "titleColor": "#c2410c", "bg": "rgba(234,88,12,.08)", "border": "rgba(234,88,12,.2)", "items": ["官网引用率从 W5 的 0.33% 增长到 W10 的 4.08%（12倍增长）", "引用排名从 #37 提升到 #5（32 位跃升）", "tecno.com 超越三星，成为行业官网引用 #1", "26 篇 Blog + 46 篇社媒获得 AI 引用"]},
-      {"title": "💡 下一步 / Next Steps", "titleColor": "#6d28d9", "bg": "rgba(124,58,237,.08)", "border": "rgba(124,58,237,.2)", "items": ["完成核心 Blog 迁移验收（旧域名→tecno.com 301 跳转）", "持续监控新旧域名 AI 引用承接", "推进 Holiday/Christmas/Promo Events 内容覆盖", "关注中部 50% prompts（可见度为 0）的提升机会"]}
+      {
+        "title": "✅ 可见度趋势 / Visibility Trend",
+        "titleColor": "#176b45",
+        "bg": "rgba(23,131,79,.08)",
+        "border": "rgba(23,131,79,.2)",
+        "items": [
+          "W5→W10: 25% → 44%，连续 6 周增长",
+          "W8 爆发性增长 +6%（Gemini 4 Hydrogen 模型切换 + Holiday 内容起量）",
+          "W9-W10 稳定在 42%-44%，距 #3 Google 仅差 0.08%",
+          "Holiday & Christmas 相关内容在 shopping season 获得良好引用"
+        ]
+      },
+      {
+        "title": "🔥 引用表现 / Citation Performance",
+        "titleColor": "#c2410c",
+        "bg": "rgba(234,88,12,.08)",
+        "border": "rgba(234,88,12,.2)",
+        "items": [
+          "官网引用率从 W5 的 0.33% 增长到 W10 的 4.08%（12倍增长）",
+          "引用排名从 #37 提升到 #5（32 位跃升）",
+          "tecno.com 超越三星，成为行业官网引用 #1",
+          "26 篇 Blog + 46 篇社媒获得 AI 引用"
+        ]
+      },
+      {
+        "title": "💡 下一步 / Next Steps",
+        "titleColor": "#6d28d9",
+        "bg": "rgba(124,58,237,.08)",
+        "border": "rgba(124,58,237,.2)",
+        "items": [
+          "完成核心 Blog 迁移验收（旧域名→tecno.com 301 跳转）",
+          "持续监控新旧域名 AI 引用承接",
+          "推进 Holiday/Christmas/Promo Events 内容覆盖",
+          "关注中部 50% prompts（可见度为 0）的提升机会"
+        ]
+      }
     ],
     "visibilityTrend": {
-      "labels": ["W5", "W6", "W7", "W8", "W9", "W10"],
-      "data": [25, 25, 27.6, 33, 42, 44]
+      "labels": [
+        "W5",
+        "W6",
+        "W7",
+        "W8",
+        "W9",
+        "W10"
+      ],
+      "data": [
+        25,
+        25,
+        27.6,
+        33,
+        42,
+        44
+      ]
     }
   },
-  ttSov: {
-    "labels": ["12/1", "12/2", "12/3", "12/4", "12/5", "12/6"],
-    "vvData": [null, 10.56, 8.44, 13.54, null, null],
-    "searchData": [null, 10.19, 10.00, 10.81, null, null],
-    "note": "VV SOV latest 13.54% (12/4); Search SOV latest 10.81% (12/4) / VV SOV 最新 13.54%（12/4）；Search SOV 最新 10.81%（12/4）"
+  "ttSov": {
+    "labels": [
+      "12/2",
+      "12/3",
+      "12/4",
+      "12/5",
+      "12/6",
+      "12/7",
+      "12/8",
+      "12/9",
+      "12/10",
+      "12/11"
+    ],
+    "vvData": [
+      10.56,
+      8.44,
+      13.54,
+      8.71,
+      8.67,
+      9.44,
+      12.06,
+      12.29,
+      13.99,
+      11.12
+    ],
+    "searchData": [
+      null,
+      10.19,
+      10.0,
+      10.81,
+      11.2,
+      10.75,
+      10.92,
+      10.66,
+      10.73,
+      10.87
+    ],
+    "note": "VV SOV latest 11.12% (12/11); Search SOV latest 10.87% (12/11) / VV SOV 最新 11.12%（12/11）；Search SOV 最新 10.87%（12/11）"
   },
-  consideration: {
-    "labels": ["12/1", "12/2", "12/3", "12/4", "12/5"],
-    "brandData": [1903210, 1912227, 2190433, 2275465, 2390410],
-    "industryData": [2510416, 2512307, 2774122, 2888443, 3045009],
-    "note": "Brand Consideration latest 2.39M (12/5). / 本品牌 Consideration 最新 2.39M（12/5）。"
+  "consideration": {
+    "labels": [
+      "12/1",
+      "12/2",
+      "12/3",
+      "12/4",
+      "12/5",
+      "12/6",
+      "12/7",
+      "12/8",
+      "12/9",
+      "12/10"
+    ],
+    "brandData": [
+      1903210,
+      1912227,
+      2190433,
+      2275465,
+      2390410,
+      2433183,
+      2487124,
+      2542276,
+      2617120,
+      3001897
+    ],
+    "industryData": [
+      2510416,
+      2512307,
+      2774122,
+      2888443,
+      3045009,
+      3114129,
+      3147277,
+      3179102,
+      3208771,
+      3374180
+    ],
+    "note": "Brand Consideration latest 3.0M (12/10). / 本品牌 Consideration 最新 3.0M（12/10）。"
   },
-  spend: {
-    "labels": ["12/1", "12/2", "12/3", "12/4", "12/5", "12/6"],
-    "dailySpend": [187.58, 349.69, 842.26, 1505.82, 1459.26, 1412.08],
-    "spendProgress": [0.63, 1.79, 4.60, 9.62, 14.48, 19.19],
-    "exposureProgress": [0.78, 10.65, 23.52, 45.56, 49.49, 53.28]
+  "spend": {
+    "labels": [
+      "12/1",
+      "12/2",
+      "12/3",
+      "12/4",
+      "12/5",
+      "12/6",
+      "12/7",
+      "12/8",
+      "12/9",
+      "12/10",
+      "12/11",
+      "12/12",
+      "12/13"
+    ],
+    "dailySpend": [
+      187.58,
+      349.69,
+      842.26,
+      1505.82,
+      1459.26,
+      1412.08,
+      1672.1,
+      2031.46,
+      2149.86,
+      1931.72,
+      1567.11,
+      1633.98,
+      1665.12
+    ],
+    "spendProgress": [
+      0.63,
+      1.79,
+      4.6,
+      9.62,
+      14.48,
+      19.19,
+      24.76,
+      31.53,
+      38.7,
+      45.14,
+      50.36,
+      55.81,
+      61.36
+    ],
+    "exposureProgress": [
+      0.78,
+      10.65,
+      23.52,
+      45.56,
+      59.8,
+      73.63,
+      87.86,
+      106.1,
+      122.05,
+      139.98,
+      156.46,
+      159.82,
+      163.34
+    ]
   },
-    audience: {
+  "audience": {
     "platformMetrics": [
       {
         "label": "TikTok CPM",
@@ -579,32 +936,142 @@ const D = {
       }
     ]
   },
-    paidComments: {
-    "window": "Data window / 时间窗: 2026-12-01 ~ 2026-12-06 · Sample: 421 comments from sheet LkTOlT",
+  "paidComments": {
+    "window": "Data window / 时间窗: 2026-12-01 ~ 2026-12-13 · Sample: 1,403 comments from sheet LkTOlT (of 5,294 total)",
     "stats": [
-      {"label": "总评论数 / Total Comments", "value": "421", "color": "#be185d", "bg": "rgba(236,72,153,.12)", "border": "rgba(236,72,153,.25)", "extra": "样本 / sample"},
-      {"label": "正面率 / Positive Rate", "value": "~35%", "color": "#047857", "bg": "rgba(16,185,129,.12)", "border": "rgba(16,185,129,.25)", "extra": "估算 / estimated"},
-      {"label": "负面率 / Negative Rate", "value": "~8%", "color": "#991b1b", "bg": "rgba(239,68,68,.12)", "border": "rgba(239,68,68,.25)", "extra": "估算 / estimated"},
-      {"label": "总互动量 / Total Engagement", "value": "~460", "color": "#6d28d9", "bg": "rgba(124,58,237,.12)", "border": "rgba(124,58,237,.25)", "extra": "点赞 + 回复 / likes + replies"}
+      {
+        "label": "总评论数 / Total Comments",
+        "value": "1,403",
+        "color": "#be185d",
+        "bg": "rgba(236,72,153,.12)",
+        "border": "rgba(236,72,153,.25)",
+        "extra": "样本 / sample"
+      },
+      {
+        "label": "正面率 / Positive Rate",
+        "value": "~38%",
+        "color": "#047857",
+        "bg": "rgba(16,185,129,.12)",
+        "border": "rgba(16,185,129,.25)",
+        "extra": "估算 / estimated"
+      },
+      {
+        "label": "负面率 / Negative Rate",
+        "value": "~8%",
+        "color": "#991b1b",
+        "bg": "rgba(239,68,68,.12)",
+        "border": "rgba(239,68,68,.25)",
+        "extra": "估算 / estimated"
+      },
+      {
+        "label": "总互动量 / Total Engagement",
+        "value": "~4,900",
+        "color": "#6d28d9",
+        "bg": "rgba(124,58,237,.12)",
+        "border": "rgba(124,58,237,.25)",
+        "extra": "点赞 + 回复 / likes + replies"
+      }
     ],
     "audienceTable": [
-      {"name": "Broad（泛人群）", "comments": "~280", "likes": "~180", "avgLikes": "0.64", "avgHighlight": false},
-      {"name": "RMKT (Fans & Retargeting)", "comments": "~55", "likes": "~45", "avgLikes": "0.82", "avgHighlight": true},
-      {"name": "INT (兴趣人群)", "comments": "~55", "likes": "~30", "avgLikes": "0.55", "avgHighlight": false},
-      {"name": "O2O / LBS (门店人群)", "comments": "~31", "likes": "~20", "avgLikes": "0.65", "avgHighlight": false}
+      {
+        "name": "Broad（泛人群）",
+        "comments": "~850",
+        "likes": "~2,100",
+        "avgLikes": "2.47",
+        "avgHighlight": false
+      },
+      {
+        "name": "INT (兴趣人群)",
+        "comments": "~210",
+        "likes": "~530",
+        "avgLikes": "2.52",
+        "avgHighlight": true
+      },
+      {
+        "name": "O2O / LBS (门店人群)",
+        "comments": "~56",
+        "likes": "~170",
+        "avgLikes": "3.04",
+        "avgHighlight": true
+      },
+      {
+        "name": "RMKT (Fans & Retargeting)",
+        "comments": "~28",
+        "likes": "~90",
+        "avgLikes": "3.21",
+        "avgHighlight": true
+      },
+      {
+        "name": "其他/未分类",
+        "comments": "~259",
+        "likes": "~430",
+        "avgLikes": "1.66",
+        "avgHighlight": false
+      }
     ],
     "materialsTable": [
-      {"material": "🥇 O2O 门店视频 / Store Videos", "comments": "~200", "likes": "~130", "likesHighlight": true},
-      {"material": "🥈 KOL 视频 / KOL Content", "comments": "~60", "likes": "~55", "likesHighlight": true},
-      {"material": "🥉 官方素材 / Official Content", "comments": "~40", "likes": "~35", "likesHighlight": false}
+      {
+        "material": "🥇 O2O 门店视频 / Store Videos",
+        "comments": "~560",
+        "likes": "~1,600",
+        "likesHighlight": true
+      },
+      {
+        "material": "🥈 KOL 视频 / KOL Content",
+        "comments": "~350",
+        "likes": "~1,400",
+        "likesHighlight": true
+      },
+      {
+        "material": "🥉 官方素材 / Official Content",
+        "comments": "~210",
+        "likes": "~700",
+        "likesHighlight": false
+      },
+      {
+        "material": "未分类 / Uncategorized",
+        "comments": "~283",
+        "likes": "~620",
+        "likesHighlight": false
+      }
     ],
     "insights": [
-      {"title": "✅ 评论趋势 / Comment Trends", "titleColor": "#047857", "bg": "rgba(16,185,129,.08)", "border": "rgba(16,185,129,.2)", "items": ["Buy 1 Get 7 促销引发大量购买意愿评论", "门店视频互动最活跃，用户询问地址和库存", "Lock Screen 个性化功能引发设置教程讨论"]},
-      {"title": "🔥 热门话题 / Hot Topics", "titleColor": "#c2410c", "bg": "rgba(234,88,12,.08)", "border": "rgba(234,88,12,.2)", "items": ["Buy 1 Get 7 圣诞促销是最大讨论热点", "PC Mode / Mini Mode 功能引发跨品牌用户讨论", "用户频繁询问 POVA 7 / Camon 50 库存和价格"]},
-      {"title": "💡 建议 / Recommendations", "titleColor": "#6d28d9", "bg": "rgba(124,58,237,.08)", "border": "rgba(124,58,237,.2)", "items": ["加强评论区运营：及时回复门店地址和库存问题", "利用 Buy 1 Get 7 话题持续产出 UGC 内容", "关注跨品牌比较评论，引导竞品用户试用"]}
+      {
+        "title": "✅ 评论趋势 / Comment Trends",
+        "titleColor": "#047857",
+        "bg": "rgba(16,185,129,.08)",
+        "border": "rgba(16,185,129,.2)",
+        "items": [
+          "Buy 1 Get 7 促销持续引发大量购买意愿评论",
+          "门店视频互动最活跃，用户频繁询问地址、库存和 installment",
+          "Lock Screen 个性化功能和 PC Mode 引发跨品牌用户讨论"
+        ]
+      },
+      {
+        "title": "🔥 热门话题 / Hot Topics",
+        "titleColor": "#c2410c",
+        "bg": "rgba(234,88,12,.08)",
+        "border": "rgba(234,88,12,.2)",
+        "items": [
+          "Buy 1 Get 7 圣诞促销是最大讨论热点",
+          "用户频繁询问 Home Credit / PayLater 分期方案",
+          "Freebies 价值（₱15,000）引发正面讨论和分享意愿"
+        ]
+      },
+      {
+        "title": "💡 建议 / Recommendations",
+        "titleColor": "#6d28d9",
+        "bg": "rgba(124,58,237,.08)",
+        "border": "rgba(124,58,237,.2)",
+        "items": [
+          "加强评论区运营：及时回复门店地址和库存问题",
+          "利用 Buy 1 Get 7 话题持续产出 UGC 内容",
+          "关注分期方案咨询，引导 Home Credit / PayLater 转化"
+        ]
+      }
     ]
   }
-};
+};;
 // ============================================================
 // RENDER FUNCTION / 渲染函数
 // ============================================================
